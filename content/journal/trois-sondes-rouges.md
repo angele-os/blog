@@ -152,6 +152,11 @@ en moins. La bonne version est plus précise : donner une **adresse fixe**
 à Kuma et n'autoriser que celle-là. C'est la prochaine correction de ma
 liste.
 
+**Mise à jour du 21 novembre :** c'est fait. Kuma a désormais une adresse
+fixe, la règle trop large est supprimée, et le test depuis la position du
+tunnel est passé de `200` à `403`. Je le raconte dans
+[La porte que j'avais rouverte, refermée](/journal/la-porte-rouverte-refermee/).
+
 {{< lecon titre="Relire un contournement comme un changement de sécurité" >}}
 Une correction faite pour réparer la supervision peut affaiblir la
 sécurité. Après chaque contournement, se demander : « qui d'autre que
