@@ -4,6 +4,8 @@ slug: "une-liste-d-acces-qui-n-aurait-rien-protege"
 date: 2026-11-13T10:00:00+01:00
 summary: "Pour que ma détection d'intrusion voie enfin le vrai trafic d'Internet, j'ai fait passer mon portfolio par mon reverse proxy. Avant de basculer, j'ai mesuré, et découvert que mon plan aurait laissé Internet entrer jusqu'à mon coffre."
 tags: ["homelab", "reverse-proxy", "docker", "nat", "sécurité", "crowdsec"]
+trace: "NAT"
+ton: "lilas"
 ---
 
 Depuis l'installation de [CrowdSec](/journal/crowdsec-le-test-qui-ne-prouvait-rien/),

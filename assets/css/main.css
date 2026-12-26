@@ -1,1351 +1,914 @@
-/* ==========================================================================
-   Blog — Ange Bonkoski
-   Identité « le fil », reprise du portfolio (ange-bonkoski.fr) et partagée
-   avec net-toolkit et le simulateur : papier gris chaud, encre presque noire,
-   grands titres serif, un câble orange comme seul accent.
-   Ici, c'est un journal : on LIT de longs textes. Le câble sert donc de fil
-   conducteur — il souligne les titres, relie les articles d'une liste l'un
-   à l'autre, et s'allonge en haut de l'écran à mesure qu'on avance dans un
-   article. Le texte, lui, reste net sur un fond calme.
-   Aucun JavaScript : tout est en CSS.
+/* =============================================================================
+   Le journal d'Ange Bonkoski — feuille de style
+   Langage GLASSDROP, partagé avec le portfolio et net-toolkit : une page
+   blanche, une police, beaucoup de vide, quelques moments forts. Ici la matière
+   est l'ENCRE (goutte bleu nuit) et les couvertures d'articles portent la
+   vraie « trace » de la machine : 403, ECONNREFUSED, crontab -l…
 
-   SOMMAIRE (Ctrl+F sur le numéro pour sauter à une partie)
-    1. Polices                8. Hauts de page          15. Pagination et liens
-    2. Variables (clair)      9. Listes d'articles      16. Pied de page
-    3. Variables (sombre)    10. Article (lecture)      17. Fil de lecture
-    4. Base                  11. Code                   18. Apparitions
-    5. En-tête               12. Métadonnées et tags    19. Préférences d'accessibilité
-    6. Mise en page          13. Sommaire               20. Impression
-    7. Accueil, prise, fil   14. Encadrés
-   ========================================================================== */
+   Zéro JavaScript : tout mouvement est en CSS, et toujours en supplément. Si le
+   navigateur ne connaît pas une fonction, la page est simplement immobile.
 
-/* 1. POLICES ---------------------------------------------------------------
-   Toutes servies par le site lui-même (licence SIL OFL, voir
-   static/fonts/OFL.txt) : aucune requête vers Google Fonts, et la CSP
-   « font-src 'self' » l'interdirait de toute façon.
-   - Newsreader : les titres (fichier « variable » : toutes les graisses
-     dans un seul fichier), plus une italique.
-   - Instrument Sans : le texte des articles et l'interface.
-   - IBM Plex Mono : le code et les petites informations (dates, tags…).
-   font-display:swap : le texte s'affiche tout de suite avec une police
-   système, puis bascule sur la bonne dès qu'elle est chargée. */
+   Sommaire
+    1. Polices                      9. Listes, tags, pagination
+    2. Couleurs et mesures         10. Texte des articles
+    3. Base et boutons             11. Page d'article, sommaire
+    4. Barre                       12. Code
+    5. Accueil : la goutte         13. À propos, 404
+    6. Accueil : la phrase         14. Fin de page
+    7. Accueil : la pile           15. D'une page à l'autre
+    8. Couvertures et traces       16. Accessibilité
+                                   17. Impression
+   ============================================================================= */
+
+/* 1. POLICES ------------------------------------------------------------------
+   Servies par le site lui-même (CSP : font-src 'self'). swap : le texte
+   s'affiche tout de suite dans une police du système, puis change. */
 @font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 200 800;
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-opsz-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;      /* police variable : toutes les graisses entre les deux */
   font-display: swap;
-  src: url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url('/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
-  font-display: swap;
-  src: url('/fonts/instrument-sans-latin-standard-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: italic;
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
-  font-display: swap;
-  src: url('/fonts/instrument-sans-latin-standard-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono';
-  font-style: normal;
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
 }
 
-/* 2. VARIABLES — MODE CLAIR ------------------------------------------------
-   Toutes les couleurs du site sont ici. Le mode sombre (partie 3) ne fait
-   que changer ces valeurs : le reste du CSS n'a jamais besoin de savoir
-   dans quel mode on est.
-   Contrastes mesurés (norme WCAG AA : au moins 4,5:1 pour le texte),
-   d'abord sur --paper, puis sur --sheet. */
+/* 2. COULEURS ET MESURES ---------------------------------------------------------
+   Noir, blanc et gris. La seule couleur est celle de l'encre et des couvertures,
+   très pâle. Le mode sombre ne change que les valeurs de ces variables. */
 :root {
-  color-scheme: light dark;  /* barres de défilement et champs suivent le thème */
+  color-scheme: light dark;
+  --fond: #FFFFFF;
+  --encre: #1D1D1F;          /* le texte */
+  --doux: #6E6E73;           /* texte secondaire (contraste AA sur le fond) */
+  --gris: #86868B;           /* suite grise des titres, seulement en grand */
+  --trait: #D9D9DE;
+  --fond-doux: #F5F5F7;
+  --lien: #1D4A9E;
 
-  /* Couleurs (reprises du portfolio) */
-  --paper: #ECEDE8;          /* papier gris : le fond de la page */
-  --sheet: #FAFAF7;          /* feuille posée sur le papier (encadrés, cartes) */
-  --ink: #15181B;            /* encre : texte principal, 15,1:1 et 17,0:1 */
-  --ink-2: #42484E;          /* texte secondaire : 7,9:1 et 8,9:1 */
-  --ink-3: #5C6268;          /* texte discret (dates…) : 5,2:1 et 5,9:1 */
-  --wire: #EE4F1A;           /* le câble : un décor, jamais utilisé pour du texte */
-  --wire-texte: #A5360B;     /* le même orange, assombri pour le texte : 5,6:1 et 6,3:1 */
-  --led: #128A49;            /* voyant de la prise */
-  --led-vif: #1FC46B;        /* le même voyant, au plus fort de sa « respiration » */
-  --contacts: #B98A1F;       /* contacts dorés de la prise */
-  --line: rgba(21, 24, 27, .2);
-  --line-soft: rgba(21, 24, 27, .11);
-  --entete-fond: rgba(236, 237, 232, .9);
-  --ombre-fil: rgba(21, 24, 27, .16);
-  --grain: url('/img/grain.svg');
+  /* L'encre, en verre : lumière en bas à droite */
+  --verre: radial-gradient(88% 104% at 78% 116%, #97BBFF 0%, #6487CA 17%, #325291 38%, #0E285D 64%, #051435 88%, #030D28 100%);
+  --verre-fin: radial-gradient(100% 120% at 88% -12%, #6386C9 0%, #395A99 20%, #13306B 46%, #06163B 76%, #020920 100%);
 
-  /* Code : fond des blocs. Les couleurs du code elles-mêmes viennent de
-     code-clair.css / code-sombre.css (générés, voir scripts/). */
-  --code-bg: #E0E1DA;
+  /* Couvertures : --c papier teinté, --t trace (décor : pas de contraste exigé) */
+  --bleu: #DCE7FA;    --bleu-t: #8FB0E8;
+  --brume: #E6EAEF;   --brume-t: #A9B5C4;
+  --menthe: #DDEFE8;  --menthe-t: #93C7B3;
+  --sable: #F3EBDD;   --sable-t: #D5BD91;
+  --rose: #F8E3E3;    --rose-t: #E2A3A5;
+  --lilas: #E8E4F7;   --lilas-t: #B4A8E0;
 
-  /* Encadrés et niveaux de difficulté (texte écrit dans ces couleurs) */
-  --attention: #8A4B12;      /* ambre brun */
-  --facile: #1F6844;         /* vert */
-  --moyen: #8A4B12;          /* ambre brun */
-  --difficile: #A3352B;      /* brique */
+  /* Verre des éléments qu'on touche */
+  --vitre: linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .64));
+  --vitre-bord: inset 0 1px 0 #FFF, 0 0 0 .5px rgba(0, 0, 0, .09), 0 14px 40px -14px rgba(0, 0, 0, .26);
 
-  /* Formes et mouvement */
-  --r-sm: 6px;
-  --r-md: 12px;
-  --ease: cubic-bezier(.16, 1, .3, 1);
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
 
-  /* Mise en page */
-  --gouttiere: clamp(1rem, 5vw, 2.5rem);  /* marge sur les côtés de l'écran */
-  --colonne: 44rem;          /* largeur de la colonne de texte d'un article */
-  --large: 66rem;            /* largeur de la page, de l'en-tête et du pied */
-  --mesure: 70ch;            /* largeur de ligne idéale pour lire : ~70 caractères */
-  --entete-h: 4.25rem;       /* hauteur de la barre d'en-tête */
-  --prise-l: 44px;           /* largeur de la prise : le câble est centré dessus */
-  --etat-l: 17rem;           /* largeur de la colonne de la prise, sur grand écran */
-
-  /* Typographie */
-  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --marge: clamp(1.25rem, 5.2vw, 7rem);
+  --rythme: clamp(5.5rem, 11vw, 10rem);
+  --arrondi: clamp(1.75rem, 3.4vw, 3.25rem);
+  --barre: 5.25rem;          /* place prise par la barre en haut d'écran */
+  --mesure: 42rem;           /* largeur du texte : environ 70 caractères par ligne */
+  --sortie: cubic-bezier(.16, 1, .3, 1);
 }
 
-/* 3. VARIABLES — MODE SOMBRE -----------------------------------------------
-   Activé automatiquement quand le système (Windows, macOS, téléphone) est en
-   mode sombre : le papier devient encre, l'encre devient papier. Le câble
-   garde son orange ; seul l'orange du TEXTE est éclairci pour rester lisible
-   sur fond foncé. Seules les variables changent.
-   Contrastes mesurés sur --paper, puis sur --sheet. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #131517;
-    --sheet: #1C1F23;
-    --ink: #ECEDE8;          /* 15,4:1 et 14,0:1 */
-    --ink-2: #C2C5BF;        /* 10,5:1 et 9,5:1 */
-    --ink-3: #9DA19B;        /* 6,9:1 et 6,3:1 */
-    --wire-texte: #FF9466;   /* 8,3:1 et 7,5:1 */
-    --led: #2FBF74;
-    --led-vif: #43E08A;
-    --contacts: #D2A63E;
-    --line: rgba(236, 237, 232, .24);
-    --line-soft: rgba(236, 237, 232, .12);
-    --entete-fond: rgba(19, 21, 23, .9);
-    --ombre-fil: rgba(0, 0, 0, .5);
-    --grain: url('/img/grain-nuit.svg');
-
-    --code-bg: #1C1F23;
-
-    --attention: #E3B37A;
-    --facile: #8FCB9F;
-    --moyen: #E3B37A;
-    --difficile: #F0A096;
+    --fond: #0B0B0D;
+    --encre: #F5F5F7;
+    --doux: #A1A1A6;
+    --gris: #86868B;
+    --trait: #303034;
+    --fond-doux: #18181B;
+    --lien: #A9C6FF;
+    --bleu: #14223D;    --bleu-t: #3F629E;
+    --brume: #1C2127;   --brume-t: #4B5868;
+    --menthe: #11291F;  --menthe-t: #2F6B55;
+    --sable: #2B2415;   --sable-t: #705C32;
+    --rose: #311A1C;    --rose-t: #85474B;
+    --lilas: #211D38;   --lilas-t: #594D92;
+    --vitre: linear-gradient(180deg, rgba(58, 58, 63, .82), rgba(38, 38, 42, .7));
+    --vitre-bord: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 0 .5px rgba(255, 255, 255, .12), 0 14px 40px -14px rgba(0, 0, 0, .8);
   }
 }
 
-/* 4. BASE ------------------------------------------------------------------ */
+/* 3. BASE ET BOUTONS --------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Tout grandit un peu sur un très grand écran, sans jamais descendre sous la
+   taille choisie par la personne (100 %) */
 html {
+  font-size: clamp(100%, min(.72vw, 1.5vh), 150%);
+  scroll-padding-top: 6rem;  /* une ancre #titre ne passe pas sous la barre */
   -webkit-text-size-adjust: 100%;
           text-size-adjust: 100%;
-  scrollbar-color: var(--ink-3) transparent;
-  /* Quand on suit un lien vers un titre (#ancre), on laisse de la place
-     pour l'en-tête collant, sinon il cacherait le titre. */
-  scroll-padding-top: calc(var(--entete-h) + 1.25rem);
 }
 
 body {
   margin: 0;
-  /* Le grain de papier est un petit fichier SVG : la CSP interdit les
-     images intégrées (« data: »). */
-  background: var(--paper) var(--grain);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1.125rem;       /* 18 px : confortable pour de longs textes */
-  line-height: 1.7;          /* interligne aéré */
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 1.1875rem/1.5 var(--sans);
+  font-optical-sizing: auto;
+  letter-spacing: -.012em;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  /* Le pied de page reste en bas même sur une page très courte */
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
 }
 
-/* Titres : en Newsreader, graisse légère, comme sur le portfolio */
-h1, h2, h3, h4 {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-weight: 450;
-  line-height: 1.1;
-  letter-spacing: -.02em;
-  text-wrap: balance;        /* lignes de titre de longueurs équilibrées */
-}
-p, li { text-wrap: pretty; } /* évite un mot tout seul en dernière ligne */
-strong { font-weight: 650; }
-img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; overflow-wrap: break-word; }
+p { margin: 0; text-wrap: pretty; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+::selection { background: #0E285D; color: #FFF; }
 
-/* Liens : couleur du texte, soulignés par le câble orange */
-a {
-  color: inherit;
-  text-decoration-color: var(--wire);
-  text-decoration-thickness: .09em;
-  text-underline-offset: .2em;
-}
-a:hover { color: var(--wire-texte); }
+:focus-visible { outline: 3px solid var(--lien); outline-offset: 3px; border-radius: .4rem; }
 
-::selection { background: var(--ink); color: var(--paper); }
+.large { padding-inline: var(--marge); }
+.gris { color: var(--gris); }
 
-/* Contour de focus : visible seulement au clavier, jamais supprimé */
-:focus-visible {
-  outline: 2px solid var(--wire-texte);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Texte invisible à l'écran mais lu par les lecteurs d'écran
-   (ex. préciser « (autre site) » après un lien externe). */
+/* Texte réservé aux lecteurs d'écran */
 .sr-seul {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-/* Lien d'évitement : caché au-dessus de l'écran, il descend quand on
-   l'atteint avec la touche Tab. */
 .evitement {
-  position: absolute;
-  left: 1rem;
-  top: -5rem;
+  position: fixed;
   z-index: 100;
-  padding: .7rem 1.2rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
+  top: 1rem;
+  left: 1rem;
+  padding: .8rem 1.4rem;
+  border-radius: 99px;
+  background: var(--encre);
+  color: var(--fond);
   text-decoration: none;
-  transition: top .25s var(--ease);
 }
-.evitement:focus-visible { top: 1rem; color: var(--paper); }
+.evitement:not(:focus) { translate: 0 -6rem; }
 
-/* Petite ligne d'information au-dessus d'un titre, en mono */
-.surtitre {
-  margin: 0;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: .82rem;
-  line-height: 1.4;
-}
-/* Quand le surtitre est un lien (« Journal » au-dessus d'un article), on
-   agrandit sa zone cliquable sans changer sa taille à l'écran. */
-.surtitre a {
-  display: inline-block;
-  margin: -.5rem 0;
-  padding: .5rem 0;
+.titre {
+  font-size: clamp(2rem, 4.1vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -.044em;
 }
 
-/* Lien suivi ou précédé d'une flèche (« Tout le journal → ») : la flèche
-   avance un peu au survol. */
-.lien-fleche { font-weight: 600; }
-.lien-fleche span {
-  display: inline-block;
-  transition: transform .35s var(--ease);
-}
-.lien-fleche:hover span { transform: translateX(4px); }
-.retour .lien-fleche:hover span { transform: translateX(-4px); }
-
-/* 5. EN-TÊTE -----------------------------------------------------------------
-   Même barre que le portfolio : monogramme cerclé, nom du site, puis le
-   menu. Elle reste collée en haut pendant le défilement. */
-.entete {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--entete-fond);
-  border-bottom: 1px solid var(--line-soft);
-  -webkit-backdrop-filter: blur(12px);
-          backdrop-filter: blur(12px);
-}
-.entete-int {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  width: min(100% - 2 * var(--gouttiere), var(--large));
-  min-height: var(--entete-h);
-  margin: 0 auto;
-}
-.entete-titre {
+/* Boutons. Le fond est un calque séparé (::before) : c'est lui qui gonfle au
+   survol, le mot ne bouge pas. */
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.actions-centre { justify-content: center; }
+.btn {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: .7rem;
-  min-height: 44px;          /* cible tactile confortable */
-  font-size: .98rem;
-  font-weight: 600;
+  min-height: 3.25rem;
+  padding: .7rem 1.6rem;
+  border-radius: 99px;
+  font-weight: 500;
+  font-size: 1.0625rem;
   line-height: 1.2;
+  letter-spacing: -.018em;
   text-decoration: none;
 }
-.entete-titre:hover { color: var(--ink); }
-/* Monogramme « AB » cerclé, comme sur le portfolio */
-.entete-mono {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2.2rem;
-  height: 2.2rem;
-  padding-top: .08em;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: .95rem;
-  line-height: 1;
-  transition: background-color .25s, color .25s;
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  transition: transform .5s var(--sortie);
 }
-.entete-titre:hover .entete-mono { background: var(--ink); color: var(--paper); }
+.btn:active::before { transform: scale(.97); }
+@media (hover: hover) {
+  .btn:hover::before { transform: scale(1.035, 1.06); }
+}
+.btn-plein { color: var(--fond); }
+.btn-plein::before { background: var(--encre); }
+.btn-doux::before { background: color-mix(in srgb, var(--encre) 8%, transparent); }
+.btn-clair { color: #1D1D1F; }
+.btn-clair::before { background: #FFF; }
+.btn-verre::before {
+  background: var(--vitre);
+  box-shadow: var(--vitre-bord);
+}
+.fin .btn-verre { color: #FFF; }
+.fin .btn-verre::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
 
-.entete nav ul {
+/* 4. BARRE ------------------------------------------------------------------------
+   Une capsule de verre. Quand le navigateur sait lier une animation au
+   défilement, elle est d'abord nue et large, puis se resserre. */
+.barre {
+  position: fixed;
+  z-index: 50;
+  inset: .75rem 0 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  justify-content: center;
+  padding-inline: .75rem;
+  pointer-events: none;      /* les côtés de la capsule laissent passer les clics */
 }
-.entete nav a {
+.capsule {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 44px;
-  color: var(--ink-2);
-  font-size: .95rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color .25s;
-}
-.entete nav a:hover { color: var(--ink); }
-/* Un tronçon de câble sous le lien : il se déroule au survol, et reste
-   en place sous la section où l'on se trouve. */
-.entete nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--wire);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform .35s var(--ease);
-}
-.entete nav a:hover::after,
-.entete nav a[aria-current]::after { transform: scaleX(1); }
-.entete nav a[aria-current] { color: var(--ink); font-weight: 600; }
-
-/* Petit écran : le menu passe sous le nom du site, et l'en-tête ne colle
-   plus en haut pour ne pas manger une partie de l'écran. */
-@media (max-width: 40rem) {
-  .entete { position: relative; }
-  .entete-int { padding: .35rem 0 .15rem; }
-  .entete nav { width: 100%; }
-  .entete nav ul { gap: 0 1.4rem; }
-}
-
-/* 6. MISE EN PAGE ------------------------------------------------------------ */
-.page {
-  flex: 1;                   /* pousse le pied de page vers le bas */
-  /* Même largeur que l'en-tête et le pied de page : tout s'aligne sur le
-     même bord gauche. Le TEXTE d'un article, lui, reste dans une colonne
-     étroite (.prose, partie 10). */
-  width: min(100% - 2 * var(--gouttiere), var(--large));
-  margin: 0 auto;
-  padding: clamp(2.25rem, 6vw, 4.25rem) 0 clamp(3.5rem, 8vw, 6rem);
-}
-
-.intro {
-  max-width: 38rem;
-  color: var(--ink-2);
-}
-.intro p { margin: 0 0 1rem; }
-.intro > :last-child { margin-bottom: 0; }
-.intro strong { color: var(--ink); }
-
-.bloc-section { margin-top: clamp(3rem, 7vw, 4.75rem); }
-.bloc-section > h2 {
-  margin: 0 0 1.4rem;
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  line-height: 1;
-  letter-spacing: -.03em;
-}
-
-/* 7. ACCUEIL, PRISE, FIL -------------------------------------------------------
-   Le titre à gauche, la prise réseau à droite. Le câble descend de la prise,
-   tourne, et souligne le titre jusqu'à la marge : c'est la signature du
-   portfolio. La page 404 reprend ce haut de page, voyant éteint. */
-.hero-haut {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  /* Petits écrans : le câble longe le bord droit, le titre lui laisse la place */
-  padding-right: calc(var(--prise-l) + .85rem);
-}
-.hero h1 {
-  margin: .8rem 0 0 -.03em;
-  font-weight: 420;
-  font-size: clamp(2.6rem, 11vw, 6.2rem);
-  line-height: .92;
-  letter-spacing: -.045em;
-}
-
-/* La prise et son état : au-dessus du titre sur petit écran
-   (texte à gauche, prise à droite). */
-.etat {
-  order: -1;
-  display: flex;
-  flex-direction: row-reverse;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin: 0 calc((var(--prise-l) + .85rem) * -1) 1.1rem 0;
+  width: min(100%, 38rem);
+  height: 3.5rem;
+  padding: 0 .4rem 0 1.35rem;
+  border-radius: 99px;
+  color: var(--encre);
+  transition: color .3s;
+  pointer-events: auto;
 }
-.etat-texte { padding-top: .2rem; }
-.etat-titre {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.etat-detail {
-  margin: .3rem 0 0;
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: .82rem;
-  line-height: 1.4;
-}
-
-/* Le dessin de la prise (layouts/_partials/prise.html). Ses couleurs
-   passent par les variables : il suit donc le mode clair ou sombre. */
-.prise {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: var(--prise-l);
-  height: auto;
-  flex-shrink: 0;
-  overflow: visible;
-  --voyant: var(--led);
-}
-.prise-boitier { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
-.prise-trou { fill: var(--ink); opacity: .14; }
-.prise-voyant-eteint { fill: transparent; stroke: var(--ink); stroke-width: 1.2; stroke-opacity: .45; }
-.prise-voyant { fill: var(--voyant); }
-.prise-fiche { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
-.prise-contacts { fill: none; stroke: var(--contacts); stroke-width: 1.1; stroke-linecap: round; }
-.prise-languette { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .55; }
-.prise-manchon { fill: var(--wire); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
-.prise-stries { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; opacity: .4; }
-
-/* Le fil : deux bords d'une boîte (droite et bas) et un coin arrondi font un
-   câble en « L ». Il part sous la prise, descend, tourne et file vers la gauche. */
-.fil {
-  position: absolute;
-  z-index: 0;
-  /* 85 % de la hauteur de la prise : le câble sort de son manchon, sans trou */
-  top: calc(var(--prise-l) * 1.85);
-  /* Centré sous la prise : (largeur de la prise − épaisseur du câble) ÷ 2 */
-  right: calc((var(--prise-l) - 5px) / 2);
-  bottom: -1.5rem;
-  left: -.35rem;
-  border: solid var(--wire);
-  border-width: 0 5px 5px 0;
-  border-bottom-right-radius: 30px;
-  filter: drop-shadow(1.5px 3px 0 var(--ombre-fil));
-  pointer-events: none;
-}
-/* Le bout du fil : un point et son halo, posés sur l'extrémité gauche */
-.fil-bout,
-.fil-bout::after {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--wire);
-}
-.fil-bout {
-  left: -6px;
-  bottom: -9px;
-  width: 13px;
-  height: 13px;
-  box-shadow: 0 0 0 2.5px var(--paper);
-}
-.fil-bout::after {
-  content: '';
-  inset: -6px;
-  opacity: .2;
-}
-
-.hero .intro { margin-top: clamp(3rem, 7vw, 4.25rem); }
-
-/* Page 404 : le lien est coupé. Voyant éteint, et le bout du fil ne
-   « respire » plus. */
-.hero-coupe .prise-voyant {
-  fill: transparent;
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  stroke-opacity: .45;
-}
-.hero-coupe .etat { justify-content: flex-start; }
-
-/* Grand écran : la prise passe à droite du titre */
-@media (min-width: 54rem) {
-  .hero-haut {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--etat-l);
-    grid-template-areas:
-      "sur etat"
-      "titre etat";
-    column-gap: 2rem;
-    padding-right: 0;
-  }
-  .hero .surtitre { grid-area: sur; }
-  .hero h1 { grid-area: titre; }
-  .etat {
-    grid-area: etat;
-    flex-direction: row;
-    justify-content: flex-start;
-    margin: 0;
-  }
-  /* Le câble reste centré sous la prise, maintenant au début de la colonne de droite */
-  .fil {
-    right: calc(var(--etat-l) - (var(--prise-l) + 5px) / 2);
-    left: -.75rem;
-    bottom: -1.9rem;
-    border-bottom-right-radius: 38px;
-  }
-}
-
-/* 8. HAUTS DE PAGE -------------------------------------------------------------
-   Sur toutes les autres pages : une ligne d'information en mono, le titre
-   en grand, puis un tronçon de câble qui souligne le tout. */
-.tete {
-  position: relative;
-  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
-  padding-bottom: clamp(1.4rem, 3vw, 1.9rem);
-}
-.tete h1 {
-  margin: .7rem 0 0 -.02em;
-  font-weight: 420;
-  font-size: clamp(2.5rem, 9vw, 5rem);
-  line-height: .95;
-  letter-spacing: -.04em;
-}
-/* Le câble, et son bout à gauche (comme sous le titre de l'accueil) */
-.tete::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 5px;
-  border-radius: 0 3px 3px 0;
-  background: var(--wire);
-  filter: drop-shadow(1.5px 3px 0 var(--ombre-fil));
-}
-.tete::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  left: -4px;
-  bottom: -4px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--wire);
-  box-shadow: 0 0 0 2.5px var(--paper);
-}
-.retour { margin: 2rem 0 0; }
-.retour a {
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
-  min-height: 44px;
-}
-
-/* 9. LISTES D'ARTICLES -----------------------------------------------------------
-   Les articles sont branchés l'un sous l'autre sur un même câble, du plus
-   récent au plus ancien : le fil du journal. Toute l'entrée est cliquable
-   grâce au lien du titre, étendu par un ::after invisible (pas besoin de
-   JavaScript, et un seul lien pour les lecteurs d'écran). */
-.liste-articles {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--ink);
-}
-.carte {
-  --noeud: 1.95rem;          /* hauteur du point de branchement dans l'entrée */
-  position: relative;
-  padding: 1.45rem 0 1.6rem 2.6rem;
-  border-bottom: 1px solid var(--line);
-}
-/* Le câble : un trait vertical qui traverse chaque entrée. Il commence au
-   point de la première et s'arrête à celui de la dernière. */
-.carte::before {
-  content: '';
-  position: absolute;
-  left: .5rem;
-  top: 0;
-  bottom: -1px;
-  width: 3px;
-  background: var(--wire);
-}
-.carte:first-child::before { top: var(--noeud); }
-.carte:last-child::before { bottom: auto; height: var(--noeud); }
-.carte:only-child::before { display: none; }
-/* Le point de branchement : un anneau d'encre, qui se remplit au survol */
-.carte::after {
-  content: '';
-  position: absolute;
-  left: calc(.5rem + 1.5px - 7px);
-  top: calc(var(--noeud) - 7px);
-  width: 14px;
-  height: 14px;
-  border: 2.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  transition: background-color .25s, border-color .25s, transform .35s var(--ease);
-}
-/* Titre de l'entrée : <h2> ou <h3> selon la page (voir liste-articles.html).
-   :is(h2, h3) = « h2 ou h3 », une seule règle pour les deux. */
-.carte :is(h2, h3) {
-  margin: 0;
-  font-size: clamp(1.5rem, 3.2vw, 1.95rem);
-  line-height: 1.08;
-  letter-spacing: -.025em;
-}
-.carte :is(h2, h3) a {
-  text-decoration: none;
-  transition: color .25s;
-}
-.carte :is(h2, h3) a::after {
+.capsule::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
+  border-radius: inherit;
+  background: var(--vitre);
+  -webkit-backdrop-filter: blur(22px) saturate(var(--eclat, 1.8));
+          backdrop-filter: blur(22px) saturate(var(--eclat, 1.8));
+  box-shadow: var(--vitre-bord);
 }
-/* Ligne d'informations (type · date · temps de lecture), en mono */
-.carte-infos {
+.marque {
+  position: relative;
+  padding-block: .7rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.menu { position: relative; display: flex; }
+.menu a {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  margin: .55rem 0 0;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: .8rem;
-  line-height: 1.5;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 99px;
+  font-size: .9688rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .25s;
 }
-/* Un point « · » entre deux éléments, ajouté par le CSS (pas dans le HTML) */
-.carte-infos > * + *::before {
-  content: '·';
-  margin: 0 .5rem;
-  color: var(--ink-3);
-}
-/* Type de l'article (Journal / Write-up) sur les listes mélangées */
-.carte-type { color: var(--wire-texte); }
-.carte .resume {
-  max-width: 62ch;
-  margin: .7rem 0 0;
-  color: var(--ink-2);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-/* Grand écran : le titre et le résumé à gauche, les informations à droite,
-   l'une sous l'autre, comme une petite fiche. « dense » laisse le résumé
-   remonter dans la colonne de gauche, sous le titre. */
-@media (min-width: 54rem) {
-  .page-large .carte article {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 13.5rem;
-    grid-auto-flow: row dense;
-    column-gap: 3rem;
-    align-items: start;
-  }
-  .page-large .carte article > :is(h2, h3),
-  .page-large .carte .resume { grid-column: 1; }
-  .page-large .carte-infos {
-    grid-column: 2;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .1rem;
-    margin-top: .3rem;
-  }
-  .page-large .carte-infos + .carte-infos { margin-top: .35rem; }
-  .page-large .carte-infos > * + *::before { content: none; }
-}
-
-/* Survol (souris seulement) : le point se remplit, le titre prend l'orange */
+.menu [aria-current] { background: color-mix(in srgb, var(--encre) 9%, transparent); }
 @media (hover: hover) {
-  .carte:hover::after {
-    background: var(--wire);
-    border-color: var(--wire);
-    transform: scale(1.15);
-  }
-  .carte:hover :is(h2, h3) a { color: var(--wire-texte); }
+  .menu a:hover { background: color-mix(in srgb, var(--encre) 13%, transparent); }
 }
-/* Au clavier : le focus du lien entoure toute l'entrée */
-.carte :is(h2, h3) a:focus-visible { outline: none; }
-.carte:has(:is(h2, h3) a:focus-visible) {
-  outline: 2px solid var(--wire-texte);
-  outline-offset: 3px;
-  border-radius: 4px;
+@media (max-width: 34rem) {
+  .marque-suite { display: none; }
+  .capsule { padding-left: 1.1rem; }
+  .menu a { padding: 0 .7rem; }
 }
-.carte:has(:is(h2, h3) a:focus-visible)::after {
-  background: var(--wire);
-  border-color: var(--wire);
+@media (max-width: 23rem) {
+  .menu a { padding: 0 .5rem; font-size: .875rem; }
 }
-/* Navigateur sans :has() : on garde le contour autour du titre */
-@supports not selector(:has(*)) {
-  .carte :is(h2, h3) a:focus-visible { outline: 2px solid var(--wire-texte); }
-}
-.vide { color: var(--ink-3); font-style: italic; }
 
-/* Cartes des autres sites (page À propos), placées dans un article : ce ne
-   sont pas des entrées du journal, donc pas de câble. Des feuilles posées
-   sur le papier, et on annule la mise en forme des listes et titres du
-   texte (.prose). */
-.prose .liste-sites {
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .capsule { animation: resserre linear both; }
+    .capsule::before { animation: verre linear both; }
+    .capsule, .capsule::before {
+      animation-timeline: scroll(root block);
+      animation-range: 0 9rem;
+    }
+  }
+}
+/* Au-dessus de l'encre (accueil et fin de page), la barre passe en verre clair et texte blanc.
+   timeline-scope prête la mesure --entree à toute la page : la barre n'est pas
+   dans l'accueil. Hors de cette plage, l'animation ne s'applique plus. */
+@supports (timeline-scope: --entree) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 44rem) {
+    .barre { animation: surencre linear forwards; animation-timeline: scroll(root block); animation-range: calc(100% - 40px) 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(.entree) { timeline-scope: --entree; }
+    body:has(.entree) .barre {
+      animation: surencre linear, surencre linear forwards;
+      animation-timeline: --entree, scroll(root block);
+      animation-range: contain 27% contain 97%, calc(100% - 40px) 100%;
+    }
+  }
+}
+@keyframes surencre {
+  from, to {
+    --encre: #FFF;
+    --eclat: .95;
+    --vitre: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .11));
+    --vitre-bord: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .13), 0 14px 40px -14px rgba(0, 0, 0, .4);
+  }
+}
+@keyframes resserre { from { width: calc(100% - 2 * var(--marge) + 3.25rem); } }
+@keyframes verre { from { opacity: 0; } }
+
+/* 5. ACCUEIL : LA GOUTTE ------------------------------------------------------------
+   Sans animation : le mot sur un écran, la phrase dans l'encre juste dessous. */
+.entree { position: relative; }
+.scene { position: relative; overflow: clip; }
+
+/* Trois rangées, celle du milieu à la hauteur du mot : le mot est donc
+   exactement au centre de l'écran, ce dont l'agrandissement a besoin. */
+.scene-nom {
   display: grid;
-  gap: .9rem;
-  padding: 0;
-  border-top: 0;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  min-height: 100svh;
+  padding-inline: var(--marge);
+  text-align: center;
 }
-.prose .liste-sites .carte {
-  margin: 0;
-  padding: 1.15rem 1.35rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--sheet);
-  transition: border-color .25s;
+.nom {
+  grid-row: 2;
+  display: block;
+  width: min(100%, 170svh);
+  height: auto;
+  overflow: visible;
+  fill: var(--encre);
 }
-.prose .liste-sites .carte::before,
-.prose .liste-sites .carte::after { content: none; }
-.prose .liste-sites h3 { margin: 0; font-size: 1.45rem; }
-.prose .liste-sites h3 a::after { border-radius: var(--r-md); }
-.prose .liste-sites .carte-infos { margin-top: .3rem; }
-.prose .liste-sites .resume { margin-top: .5rem; }
-.prose .liste-sites .carte:has(h3 a:focus-visible) { border-radius: var(--r-md); }
-@media (hover: hover) {
-  .prose .liste-sites .carte:hover { border-color: var(--ink); }
+.scene-bas {
+  grid-row: 3;
+  padding-block: clamp(1.75rem, 5svh, 3.5rem) 1.5rem;
+}
+.scene-bas .actions { justify-content: center; margin-top: clamp(1.5rem, 2.8vw, 2.25rem); }
+.metier {
+  color: var(--doux);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.3vw, 2.125rem);
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  text-wrap: balance;
 }
 
-/* Bloc de liens de la page 404 : une feuille, sans effet de survol (il
-   contient plusieurs liens, pas un seul). */
-.bloc-404 {
-  max-width: 38rem;
-  margin-top: clamp(2.5rem, 6vw, 3.5rem);
-  padding: 1.3rem 1.5rem 1.4rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--sheet);
+/* L'intérieur de la goutte */
+.encrier {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--verre);
+  color: #FFF;
 }
-.bloc-404 h2 {
-  margin: 0 0 .5rem;
-  font-size: 1.6rem;
+/* Le reflet d'une fenêtre, en haut à gauche du verre */
+.encrier::before {
+  content: '';
+  position: absolute;
+  left: -4vw;
+  top: -5vw;
+  width: 46vw;
+  height: 12vw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .3), rgba(255, 255, 255, .09) 55%, transparent);
+  rotate: -34deg;
 }
-.bloc-404 ul { margin: 0; padding-left: 1.2rem; }
-.bloc-404 li a { display: inline-block; padding: .3rem 0; }
-.bloc-404 li::marker { color: var(--wire); }
 
-/* 10. ARTICLE (LECTURE) -------------------------------------------------------
-   Le cœur du blog : du texte net sur un fond calme. Largeur limitée à
-   ~70 caractères pour que l'œil retrouve facilement le début de la ligne
-   suivante. */
-.article-entete h1 {
-  /* Un titre d'article est une phrase : plus petit que le nom d'une section */
-  font-size: clamp(2.2rem, 6.5vw, 3.5rem);
+/* La traversée. .scene reste collée à l'écran pendant que .entree défile ;
+   --entree mesure ce défilement de 0 % à 100 % :
+     0 à 34 %    on entre dans la goutte
+     36 à 62 %   la phrase s'éclaire
+     62 à 100 %  la suite de la page passe par-dessus */
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    .entree {
+      height: calc(200lvh + 150svh);
+      view-timeline: --entree block;
+      view-timeline-inset: 0px;   /* sinon la marge des ancres (scroll-padding) décale la mesure */
+    }
+    .scene { position: sticky; top: 0; height: 100lvh; }
+    .scene-nom, .encrier { position: absolute; inset: 0; }
+    .scene-nom { bottom: auto; height: 100svh; }
+
+    .nom {
+      /* Le centre de la goutte dans le dessin (voir _partials/nom.html).
+         On l'amène au centre de l'écran (translate) en agrandissant autour de lui. */
+      transform-origin: 24.73% 63.54%;
+      animation: entrer linear both, centrer ease-out both;
+      animation-timeline: --entree;
+      animation-range: contain 0% contain 34%, contain 0% contain 24%;
+    }
+    .scene-bas {
+      animation: seffacer linear both;
+      animation-timeline: --entree;
+      animation-range: contain 2% contain 10%;
+    }
+    .encrier {
+      animation: apparaitre linear both;
+      animation-timeline: --entree;
+      animation-range: contain 25% contain 33%;
+      pointer-events: none;
+    }
+  }
+}
+/* Agrandir de façon régulière à l'œil demande une courbe exponentielle
+   (chaque pas multiplie la taille par le même nombre) : c'est cette suite. */
+@keyframes entrer {
+  from { transform: scale(1); animation-timing-function: linear(0, 0.0049, 0.0113, 0.0196, 0.0302, 0.044, 0.0617, 0.0847, 0.1143, 0.1526, 0.2021, 0.2659, 0.3484, 0.455, 0.5926, 0.7704, 1); }
+  to { transform: scale(60); }
+}
+@keyframes centrer { to { translate: 25.27% -13.54%; } }
+@keyframes seffacer { to { opacity: 0; visibility: hidden; } }
+@keyframes apparaitre { from { opacity: 0; } }
+
+/* À l'ouverture de la page, une seule fois : la goutte tombe dans le « o » */
+@media (prefers-reduced-motion: no-preference) {
+  .goutte {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: tomber .9s .25s cubic-bezier(.3, 1.35, .5, 1) backwards;
+  }
+}
+@keyframes tomber {
+  from { transform: translateY(-190%) scale(.35, .6); opacity: 0; }
+  25% { opacity: 1; }
+}
+
+/* 6. ACCUEIL : LA PHRASE -------------------------------------------------------------- */
+.phrase {
+  position: relative;
+  max-width: 24em;
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -.042em;
+}
+/* La phrase s'éclaire lettre à lettre. Le fond d'un texte en ligne se comporte
+   comme un long ruban découpé en lignes : un seul dégradé, deux fois plus
+   large que le ruban, glisse donc de la première à la dernière lettre. */
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .phrase span {
+      background: linear-gradient(90deg, #FFF 48%, rgba(255, 255, 255, .86) 49%, rgba(255, 255, 255, .27) 50.5%) 0 0 / 210% 100% no-repeat;
+      -webkit-background-clip: text;
+              background-clip: text;
+      color: transparent;
+      animation: eclairer linear both;
+      animation-timeline: --entree;
+      animation-range: contain 34% contain 60%;
+    }
+  }
+}
+@keyframes eclairer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* 7. ACCUEIL : LA PILE -------------------------------------------------------------------
+   Cinq feuilles. Chacune se colle en haut de l'écran et la suivante vient se
+   poser dessus, en laissant dépasser son bord. */
+.suite {
+  position: relative;
+  margin-top: calc(-1 * var(--arrondi));   /* ses coins arrondis mordent sur l'encre */
+  padding-top: var(--rythme);
+  border-radius: var(--arrondi);
+  background: var(--fond);
+}
+@supports (animation-timeline: view()) and (animation-range: contain) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Passe par-dessus la scène, encore collée à l'écran (partie 5) */
+    .suite { margin-top: -100lvh; }
+  }
+}
+.pile {
+  --bord: .7rem;
+  display: grid;
+  gap: 1.5rem;
+  margin: clamp(2.5rem, 5vw, 4.5rem) calc(-1 * max(0rem, var(--marge) - 1.25rem)) clamp(3rem, 5vw, 5rem);
+}
+.pile li { --rang: 0; }
+.pile li:nth-child(2) { --rang: 1; }
+.pile li:nth-child(3) { --rang: 2; }
+.pile li:nth-child(4) { --rang: 3; }
+.pile li:nth-child(5) { --rang: 4; }
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: min(36rem, 70svh);
+  padding: clamp(1.75rem, 4vw, 4rem);
+}
+.carte h3 {
+  max-width: 19em;
+  font-size: clamp(1.75rem, 4.1vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -.044em;
+}
+
+/* Seulement si l'écran est assez haut pour montrer une feuille entière */
+@media (min-height: 38rem) {
+  .pile li { position: sticky; top: calc(var(--barre) + var(--rang) * var(--bord)); }
+  .carte { min-height: calc(100svh - var(--barre) - 5 * var(--bord) - 1rem); }
+  /* L'ombre détache la feuille de celle qu'elle recouvre */
+  .pile li + li .carte { box-shadow: 0 -18px 40px -26px rgba(0, 0, 0, .28); }
+  /* Au clavier : la feuille qui a le focus passe devant les autres */
+  .pile li:has(:focus-visible) { z-index: 1; }
+}
+
+.qui {
+  display: grid;
+  gap: 2rem 4rem;
+  padding-block: var(--rythme);
+}
+.qui-texte { max-width: var(--mesure); font-weight: 500; font-size: clamp(1.25rem, 1.75vw, 1.625rem); line-height: 1.42; letter-spacing: -.024em; color: var(--doux); }
+.qui-texte strong { color: var(--encre); font-weight: 600; }
+.qui-texte .actions { margin-top: 2rem; }
+.qui-texte .btn { color: var(--encre); }
+@media (min-width: 60rem) {
+  .qui { grid-template-columns: 1fr 1.25fr; }
+}
+
+/* 8. COUVERTURES ET TRACES ------------------------------------------------------------------
+   Une couverture = un papier teinté et la trace de la machine en très grand.
+   Le lien du titre couvre toute la surface (::after) : tout est cliquable,
+   mais un lecteur d'écran n'entend qu'un seul lien, bien nommé. */
+.couverture {
+  --c: var(--bleu);
+  --t: var(--bleu-t);
+  position: relative;
+  container-type: inline-size;      /* 1cqi = 1 % de la largeur de la couverture */
+  overflow: hidden;
+  border-radius: var(--arrondi);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 62%, var(--fond)), var(--c));
+}
+.ton-brume { --c: var(--brume); --t: var(--brume-t); }
+.ton-menthe { --c: var(--menthe); --t: var(--menthe-t); }
+.ton-sable { --c: var(--sable); --t: var(--sable-t); }
+.ton-rose { --c: var(--rose); --t: var(--rose-t); }
+.ton-lilas { --c: var(--lilas); --t: var(--lilas-t); }
+
+.carte h3 a, .ligne :is(h2, h3) a, .projet h3 a { text-decoration: none; }
+.carte h3 a::after, .ligne :is(h2, h3) a::after, .projet h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+/* Le focus entoure la carte entière, pas seulement le titre */
+.carte h3 a:focus-visible, .ligne :is(h2, h3) a:focus-visible, .projet h3 a:focus-visible { outline: none; }
+.carte h3 a:focus-visible::after { outline: 3px solid var(--lien); outline-offset: -5px; border-radius: var(--arrondi); }
+.ligne :is(h2, h3) a:focus-visible::after, .projet h3 a:focus-visible::after { outline: 3px solid var(--lien); outline-offset: 5px; border-radius: 1.5rem; }
+
+/* Une lettre d'IBM Plex Mono fait 0,6 de large : pour --n lettres, la taille
+   qui remplit la largeur est donc largeur / (n × 0,6). --haut la plafonne. */
+.trace {
+  --haut: 22rem;
+  display: block;
+  align-self: flex-end;      /* titre en haut à gauche, trace en bas à droite */
+  color: var(--t, var(--gris));
+  font-family: var(--mono);
+  font-size: min(calc(86cqi / (var(--n) * .6 - (var(--n) - 1) * .06)), var(--haut));
+  line-height: .74;
+  letter-spacing: -.06em;
+  white-space: pre;
+  -webkit-user-select: none;
+          user-select: none;
+}
+.t-1 { --n: 1; }
+.t-2 { --n: 2; }
+.t-3 { --n: 3; }
+.t-4 { --n: 4; }
+.t-5 { --n: 5; }
+.t-6 { --n: 6; }
+.t-7 { --n: 7; }
+.t-8 { --n: 8; }
+.t-9 { --n: 9; }
+.t-10 { --n: 10; }
+.t-11 { --n: 11; }
+.t-12 { --n: 12; }
+.t-13 { --n: 13; }
+.t-14 { --n: 14; }
+.carte .trace { --haut: min(24rem, 40svh); margin-bottom: .06em; }
+
+/* Informations : date, durée… séparées par de l'espace, sans signe */
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.35rem;
+  color: var(--doux);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.infos a { text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+/* Sur un papier teinté, le gris passe à l'encre atténuée : contraste AA gardé */
+.couverture .infos { margin-top: 1.25rem; color: color-mix(in srgb, var(--encre) 74%, var(--c)); }
+
+/* 9. LISTES, TAGS, PAGINATION ------------------------------------------------------------------ */
+.tete { padding-top: clamp(8.5rem, 15vw, 14rem); }
+.tete h1 {
+  font-size: clamp(3rem, 9.4vw, 9.5rem);
   line-height: 1;
-  letter-spacing: -.035em;
+  letter-spacing: -.056em;
+}
+.intro {
+  max-width: 34em;
+  margin-top: clamp(1.25rem, 2.4vw, 2.25rem);
+  color: var(--doux);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.36;
+  letter-spacing: -.026em;
 }
 
-.prose {
-  max-width: var(--mesure);
-  overflow-wrap: break-word; /* une très longue URL ne déborde pas */
+.lignes { display: grid; gap: clamp(3rem, 5vw, 5rem); margin-block: clamp(3.5rem, 7vw, 7rem); }
+.ligne { position: relative; display: grid; gap: 1.5rem clamp(2rem, 4.5vw, 5rem); align-items: center; }
+.ligne .couverture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(1.5rem, 2.2vw, 2.25rem);
 }
-/* Espacement vertical régulier entre les blocs */
-.prose > * { margin-top: 0; margin-bottom: 1.25em; }
-.prose > :last-child { margin-bottom: 0; }
-
-.prose h2,
-.prose h3,
-.prose h4 {
-  margin-top: 2.1em;
-  margin-bottom: .55em;
+.ligne .trace { --haut: 40cqi; align-self: center; line-height: 1; }
+.ligne :is(h2, h3) {
+  font-size: clamp(1.625rem, 2.7vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -.038em;
 }
-.prose h2 { font-size: clamp(1.75rem, 4.5vw, 2.15rem); letter-spacing: -.03em; }
-.prose h3 { font-size: 1.5rem; }
-.prose h4 { font-size: 1.2rem; font-style: italic; }
-/* Un titre qui suit directement un autre titre n'a pas besoin d'autant d'espace */
-.prose :is(h2, h3, h4) + :is(h2, h3, h4) { margin-top: 1em; }
-
-.prose a:hover { text-decoration-thickness: .14em; }
-
-.prose ul,
-.prose ol { padding-left: 1.4em; }
-.prose li { margin-bottom: .35em; }
-.prose li::marker { color: var(--wire-texte); }
-
-/* Citation : en serif italique, le long d'un tronçon de câble */
-.prose blockquote {
-  margin-left: 0;
-  margin-right: 0;
-  padding: .1em 0 .1em 1.2em;
-  border-left: 3px solid var(--wire);
-  color: var(--ink-2);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.15em;
-  line-height: 1.5;
+.resume { max-width: 40em; margin-top: 1rem; color: var(--doux); }
+.ligne .infos { margin-top: 1.1rem; color: var(--encre); }
+.vide { margin-block: 4rem; color: var(--doux); }
+@media (min-width: 52rem) {
+  .ligne { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 }
-.prose blockquote > :last-child { margin-bottom: 0; }
-
-.prose hr {
-  margin: 3em 0;
-  border: 0;
-  border-top: 1px solid var(--line);
+/* La couverture se rapproche un peu quand on la vise */
+.ligne .trace { transition: scale .9s var(--sortie); }
+@media (hover: hover) {
+  .ligne:hover .trace { scale: 1.06; }
 }
 
-.prose img {
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-}
-
-/* Image avec légende (layouts/_markup/render-image.html) */
-.prose figure { margin: 2em 0; }
-.prose figcaption {
-  margin-top: .6rem;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: .8rem;
-  line-height: 1.5;
-}
-
-/* Tableaux : enveloppés par layouts/_markup/render-table.html dans un bloc
-   qui défile horizontalement si le tableau est trop large. */
-.tableau {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--sheet);
-}
-.tableau table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .95rem;
-  line-height: 1.5;
-}
-.tableau th,
-.tableau td {
-  padding: .65em .95em;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line-soft);
-}
-/* En-têtes de colonnes : petites, en mono, sur un filet à l'encre */
-.tableau th {
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: .8rem;
-  font-weight: 400;
-  border-bottom: 1px solid var(--ink);
-}
-.tableau tr:last-child td { border-bottom: 0; }
-/* Alignement des colonnes (:---:, ---:) : par classes, car la CSP
-   interdit les styles en ligne qu'Hugo utiliserait par défaut. */
-.tableau .aligne-center { text-align: center; }
-.tableau .aligne-right { text-align: right; }
-
-/* Mots coupés en fin de ligne seulement sur petit écran, où les lignes
-   sont courtes (la langue « fr » de la page donne les règles de coupure). */
-@media (max-width: 40rem) {
-  .prose { hyphens: auto; }
-}
-
-/* 11. CODE ---------------------------------------------------------------------
-   Ici : seulement la MISE EN FORME des blocs (marges, coins, défilement).
-   Les COULEURS du code sont dans code-clair.css et code-sombre.css, générés
-   par « hugo gen chromastyles » (scripts/generer-styles-code.sh) et chargés
-   selon le mode par head.html. */
-code,
-pre {
-  font-family: var(--mono);
-  font-size: .875em;
-}
-/* IBM Plex Mono n'est fournie qu'en graisse normale : on interdit au
-   navigateur de fabriquer un faux gras ou un faux italique, baveux. */
-pre { font-synthesis: none; }
-/* Code dans une phrase */
-:not(pre) > code {
-  padding: .12em .38em;
-  border-radius: 4px;
-  background: var(--code-bg);
-  font-size: .85em;
-}
-/* Bloc de code */
-.prose pre,
-.prose .highlight {
-  border-radius: var(--r-sm);
-}
-.prose pre {
-  margin: 0;
-  padding: 1rem 1.2rem;
-  overflow-x: auto;          /* les lignes longues défilent au lieu de déborder */
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  line-height: 1.6;
-  tab-size: 2;
-}
-.prose pre code { font-size: 1em; }
-.prose .highlight { margin-bottom: 1.25em; }
-
-/* Les thèmes générés ont un fond blanc pur (clair) ou noir pur (sombre) :
-   on le remplace par notre fond de code, plus doux. Les contrastes des
-   couleurs générées ont été vérifiés sur ce fond. main.css est chargé
-   après les feuilles générées, donc cette règle l'emporte. */
-.chroma,
-.prose .bg { background-color: var(--code-bg); }
-
-/* 12. MÉTADONNÉES ET TAGS --------------------------------------------------------- */
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem .6rem;
-  margin: 1.4rem 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: .82rem;
-  line-height: 1.6;
-}
-.meta strong { color: var(--ink-2); font-weight: 400; }
-/* Petit point entre deux informations (date · temps de lecture) */
-.meta li + li::before {
-  content: '·';
-  margin-right: .6rem;
-  color: var(--ink-3);
-}
-
-/* Difficulté d'un write-up : pastille avec le mot écrit (la couleur seule
-   ne suffit pas : daltonisme, impression en noir et blanc…). currentColor
-   reprend la couleur du texte pour le fond teinté et la bordure. */
-.difficulte {
-  display: inline-block;
-  padding: 0 .6rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  background: color-mix(in srgb, currentColor 10%, transparent);
-  font-family: var(--mono);
-  font-size: .78rem;
-  line-height: 1.7;
-}
-.difficulte-facile { color: var(--facile); }
-.difficulte-moyen { color: var(--moyen); }
-.difficulte-difficile { color: var(--difficile); }
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.meta + .tags { margin-top: .9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tags a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  padding: 0 .8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: .8rem;
-  text-decoration: none;
-  transition: border-color .25s, background-color .25s, color .25s;
-}
-.tags a:hover {
-  border-color: var(--ink);
-  background: var(--sheet);
-  color: var(--ink);
-}
-.tags .nombre { margin-left: .5em; color: var(--ink-3); }
-/* Page /tags/ : un peu plus d'air, et des pastilles plus faciles à viser */
-.tags-tous { gap: .6rem; }
-.tags-tous a { min-height: 40px; padding: 0 1rem; font-size: .86rem; }
-
-/* 13. SOMMAIRE ------------------------------------------------------------------
-   Liste des titres de l'article, générée par Hugo (<nav id="TableOfContents">)
-   et placée dans un <details> : repliable d'un clic, sans JavaScript. */
-.sommaire {
-  max-width: var(--mesure);
-  margin-bottom: 2.5rem;
-  padding: .95rem 1.3rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--sheet);
-  font-size: .96rem;
-  line-height: 1.45;
-}
-.sommaire summary {
-  cursor: pointer;
-  color: var(--ink-2);
-  font-family: var(--mono);
-  font-size: .82rem;
-  line-height: 1.9;        /* zone de clic d'au moins 24 px de haut */
-}
-.sommaire summary:hover { color: var(--wire-texte); }
-.sommaire ul {
-  margin: 0;
-  padding-left: 1rem;
-  list-style: none;
-}
-/* Premier niveau collé à gauche ; le second (###) reste indenté */
-.sommaire #TableOfContents > ul { padding-left: 0; margin-top: .55rem; }
-.sommaire li { margin: 0; }
-.sommaire a {
-  display: block;
-  padding: .28rem 0;
-  color: var(--ink-2);
-  text-decoration: none;
-}
-.sommaire a:hover {
-  color: var(--wire-texte);
-  text-decoration: underline;
-}
-
-/* Grand écran : le sommaire se place à droite du texte et reste visible
-   pendant qu'on lit. Seulement si le navigateur comprend :has() (la grille
-   ne doit exister QUE si l'article a un sommaire) ; sinon, le sommaire
-   reste au-dessus du texte, comme sur petit écran. */
-@media (min-width: 72rem) {
-  .article:has(.sommaire) {
-    display: grid;
-    grid-template-columns: minmax(0, var(--colonne)) minmax(0, 1fr);
-    column-gap: 3.5rem;
-    align-items: start;
-  }
-  .article:has(.sommaire) > .tete { grid-column: 1 / -1; }
-  .article:has(.sommaire) > .prose { grid-column: 1; grid-row: 2; }
-  .article:has(.sommaire) > .sommaire {
-    grid-column: 2;
-    grid-row: 2;
-    position: sticky;
-    top: calc(var(--entete-h) + 1.5rem);
-    max-height: calc(100vh - var(--entete-h) - 3rem);
-    margin: 0;
-    overflow-y: auto;
-    /* Plus de cadre : un simple filet à gauche, le texte reste le sujet */
-    padding: 0 0 0 1.3rem;
-    border: 0;
-    border-left: 1px solid var(--line);
-    border-radius: 0;
-    background: none;
-    font-size: .9rem;
-  }
-}
-
-/* 14. ENCADRÉS « LEÇON » ET « ATTENTION » --------------------------------------------
-   Produits par les shortcodes {{< lecon >}} et {{< attention >}}.
-   Deux feuilles posées sur le papier, qu'on distingue sans la couleur :
-   - Leçon : un tronçon de câble sur le bord gauche, titre en serif italique ;
-   - Attention : cerclée d'un trait à l'encre, titre droit, icône triangle. */
-.encadre {
-  --teinte: var(--wire-texte);
-  margin: 2em 0;
-  padding: 1rem 1.3rem 1.15rem;
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--wire);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-  background: var(--sheet);
-}
-.encadre-attention {
-  --teinte: var(--attention);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--r-md);
-}
-.encadre-titre {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  margin: 0 0 .4rem;
-  color: var(--teinte);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1.3rem;
-  line-height: 1.2;
-}
-.encadre-attention .encadre-titre {
-  font-family: var(--sans);
-  font-style: normal;
+  gap: .45em;
+  min-height: 2.5rem;
+  padding: 0 1.05rem;
+  border-radius: 99px;
+  background: var(--fond-doux);
+  font-weight: 500;
   font-size: 1rem;
-  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .25s;
 }
+@media (hover: hover) {
+  .tags a:hover { background: color-mix(in srgb, var(--encre) 13%, var(--fond)); }
+}
+.tags .nombre { color: var(--doux); }
+.tags-tous { gap: .75rem; margin-block: clamp(3rem, 6vw, 6rem) var(--rythme); }
+.tags-tous a { min-height: 3.5rem; padding: 0 1.6rem; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); letter-spacing: -.025em; }
+
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.75rem; }
+.pagination-position { color: var(--doux); }
+.feuille > .large:not(.perdu, .ensuite) { padding-bottom: var(--rythme); }
+
+/* 10. TEXTE DES ARTICLES -----------------------------------------------------------------------
+   Ici, plus aucun effet : la lecture d'abord. */
+.prose { min-width: 0; max-width: var(--mesure); line-height: 1.62; letter-spacing: -.008em; }
+.prose > * { margin-block: 0 1.35em; }
+.prose > :last-child { margin-bottom: 0; }
+.prose :is(h2, h3, h4) { line-height: 1.14; }
+.prose h2 { margin-block: 2.1em .75em; font-size: clamp(1.75rem, 2.7vw, 2.375rem); letter-spacing: -.036em; }
+.prose h3 { margin-block: 1.9em .6em; font-size: clamp(1.375rem, 1.8vw, 1.625rem); letter-spacing: -.028em; }
+.prose h4 { margin-block: 1.7em .5em; font-size: 1.1875rem; letter-spacing: -.018em; }
+.prose > :first-child { margin-top: 0; }
+.prose strong { font-weight: 600; }
+.prose a:not(.tags a, .projet a) {
+  color: var(--lien);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: .2em;
+}
+.prose a:not(.tags a, .projet a):hover { text-decoration-color: currentColor; }
+.prose :is(ul:not(.tags, .projets), ol) { padding-left: 1.35em; }
+.prose ul:not(.tags, .projets) { list-style: disc; }
+.prose li:not(.tags li, .projet) { margin-bottom: .5em; }
+.prose li::marker { color: var(--gris); }
+.prose li > :is(ul, ol) { margin-top: .5em; }
+.prose blockquote { margin-inline: 0; padding-left: 1.5rem; border-left: 3px solid var(--trait); color: var(--doux); }
+.prose hr { height: 1px; margin-block: 3.5rem; border: 0; background: var(--trait); }
+.prose img { display: block; height: auto; border-radius: 14px; }
+.prose figure { margin-inline: 0; }
+.prose figcaption { margin-top: .75rem; color: var(--doux); font-size: 1rem; line-height: 1.45; }
+.prose .tags { margin-top: 3.5rem; }
+
+.tableau { overflow-x: auto; }
+.tableau table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.45; }
+.tableau :is(th, td) { padding: .85rem 1.25rem .85rem 0; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+.tableau :is(th, td):last-child { padding-right: 0; }
+.tableau th { font-weight: 600; }
+.tableau .aligne-center { text-align: center; }
+.tableau .aligne-right { text-align: right; }
+
+/* Encadrés {{< lecon >}} et {{< attention >}}. Le titre et l'icône les
+   distinguent, la couleur vient en plus. */
+.encadre { --c: var(--bleu); margin-block: 2.25em; padding: 1.5rem 1.75rem 1.6rem; border-radius: 1.75rem; background: var(--c); }
+.encadre-attention { --c: var(--sable); }
+.encadre-titre { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; font-weight: 600; letter-spacing: -.02em; }
 .encadre-titre svg { flex-shrink: 0; }
-.encadre-contenu { color: var(--ink-2); }
-.encadre-contenu strong { color: var(--ink); }
 .encadre-contenu > * { margin: 0 0 .8em; }
 .encadre-contenu > :last-child { margin-bottom: 0; }
 
-/* 15. PAGINATION ET LIENS DE BAS DE LISTE ------------------------------------------ */
-/* « Tout le journal → », « Tous les write-ups → » sous les derniers articles */
-.liens-sections {
+/* 11. PAGE D'ARTICLE, SOMMAIRE ------------------------------------------------------------------ */
+.ouverture {
   display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 2rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.liens-sections a {
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
-  min-height: 44px;
-}
-
-/* Pagination : « ← Plus récents · Page 2 sur 3 · Plus anciens → » */
-.pagination {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: .75rem 1.25rem;
-  margin-top: 2.5rem;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  min-height: min(44rem, 82svh);
+  margin: .5rem .5rem 0;
+  padding: clamp(6.5rem, 9vw, 9rem) max(1.4rem, var(--marge) - .5rem) clamp(1.75rem, 4vw, 4rem);
 }
-.pagination a {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  min-height: 44px;          /* cible tactile confortable */
-  padding: 0 1.15rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  font-size: .95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color .25s, color .25s;
+.ouverture h1 {
+  max-width: 17em;
+  font-size: clamp(2.1rem, 5vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -.046em;
 }
-.pagination a:hover {
-  background: var(--ink);
-  color: var(--paper);
+.ouverture .infos { font-size: 1.0625rem; }
+.ouverture .infos a { display: inline-block; }
+.ouverture .trace { --haut: min(20rem, 34svh); margin-bottom: .06em; }
+
+.corps { padding-block: clamp(3.5rem, 6.5vw, 6.5rem) var(--rythme); }
+.article:not(.article-simple) .prose { margin-inline: auto; }
+
+.sommaire { max-width: var(--mesure); margin: 0 auto 3rem; padding: 1.1rem 1.5rem; border-radius: 1.5rem; background: var(--fond-doux); font-size: 1rem; line-height: 1.4; }
+.sommaire summary { min-height: 1.75rem; font-weight: 600; cursor: pointer; }
+.sommaire a { display: block; padding-block: .4rem; color: var(--doux); text-decoration: none; transition: color .25s; }
+.sommaire a:hover { color: var(--encre); }
+.sommaire ul ul { padding-left: 1rem; }
+
+/* Grand écran : le sommaire se place à gauche et reste visible */
+@media (min-width: 76rem) {
+  .corps:has(.sommaire) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--mesure)) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 4vw, 5rem);
+    align-items: start;
+  }
+  .corps:has(.sommaire) .sommaire {
+    position: sticky;
+    top: 6.5rem;
+    max-width: 17rem;
+    max-height: calc(100vh - 8.5rem);
+    margin: 0;
+    padding: .25rem 0;
+    overflow-y: auto;
+    border-radius: 0;
+    background: none;
+  }
+  .corps:has(.sommaire) .prose { grid-column: 2; margin: 0; }
 }
-.pagination-position {
-  margin: 0;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: .82rem;
+/* La partie en cours de lecture passe à l'encre dans le sommaire. Réservé aux
+   navigateurs récents ; ailleurs, le sommaire reste simplement gris. */
+@supports (scroll-target-group: auto) {
+  .sommaire nav { scroll-target-group: auto; }
+  .sommaire a:target-current { color: var(--encre); font-weight: 500; }
 }
 
-/* 16. PIED DE PAGE ------------------------------------------------------------- */
-.pied {
-  width: min(100% - 2 * var(--gouttiere), var(--large));
-  margin: 0 auto;
-  padding: 1.5rem 0 2.5rem;
-  border-top: 1px solid var(--ink);
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: .8rem;
-  line-height: 1.5;
-}
-/* Les éléments sur une ligne, séparés par un « · » (comme .carte-infos) */
-.pied-liens {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Au moins 24 px de haut pour chaque lien (cible tactile minimale) */
-.pied a { display: inline-block; padding: .4rem 0; }
-/* Le « · » est placé APRÈS chaque élément (sauf le dernier) : quand la
-   liste passe à la ligne, aucune ligne ne commence par un point. */
-.pied-liens > li:not(:last-child)::after {
-  content: '·';
-  margin: 0 .7rem;
-}
-.pied a { color: var(--ink-2); }
-.pied a:hover { color: var(--wire-texte); }
-
-/* 17. FIL DE LECTURE ------------------------------------------------------------
-   Sur un article : un câble orange tout en haut de l'écran, qui s'allonge
-   à mesure qu'on avance dans la lecture. Sans JavaScript : c'est le
-   défilement de la page qui pilote l'animation (animation-timeline).
-   Affiché seulement si le navigateur sait le faire et si la personne n'a
-   pas demandé à réduire les animations ; sinon il reste caché, et rien
-   ne manque (la barre de défilement donne la même information). */
-.fil-lecture { display: none; }
+/* Avancement de la lecture : un trait d'encre qui s'allonge en haut de l'écran */
+.lecture { display: none; }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .fil-lecture {
+    .lecture {
       display: block;
       position: fixed;
-      z-index: 20;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--wire);
-      transform: scaleX(0);
+      z-index: 60;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, #0E285D, #6487CA);
       transform-origin: 0 50%;
       pointer-events: none;
-      animation: lecture linear both;
+      animation: lire linear both;
       animation-timeline: scroll(root block);
     }
   }
 }
-@keyframes lecture {
-  to { transform: scaleX(1); }
+@keyframes lire { from { transform: scaleX(.0001); } }
+
+.ensuite { padding-bottom: var(--rythme); }
+.ensuite .lignes { margin-block: clamp(2rem, 4vw, 3.5rem) 0; }
+
+/* 12. CODE ----------------------------------------------------------------------------------------
+   Ici : la mise en forme des blocs. Les COULEURS du code sont dans
+   code-clair.css et code-sombre.css, générés par
+   scripts/generer-styles-code.sh et chargés selon le mode par head.html. */
+code, pre { font-family: var(--mono); font-size: .875em; letter-spacing: 0; }
+/* IBM Plex Mono n'est fournie qu'en graisse normale : pas de faux gras baveux */
+pre { font-synthesis: none; }
+:not(pre) > code { padding: .14em .4em; border-radius: .4em; background: color-mix(in srgb, var(--encre) 6.5%, transparent); overflow-wrap: anywhere; }
+.prose pre {
+  margin: 0;
+  padding: 1.35rem 1.6rem;
+  overflow-x: auto;          /* les lignes longues défilent au lieu de déborder */
+  border-radius: 1.25rem;
+  background: var(--fond-doux);
+  line-height: 1.6;
+  tab-size: 2;
+}
+.prose pre code { font-size: 1em; }
+.prose > pre { margin-bottom: 1.35em; }
+/* Les thèmes générés ont leur propre fond : on garde le nôtre. main.css est
+   chargé après eux, donc cette règle l'emporte. */
+.chroma, .prose .bg { background-color: var(--fond-doux); }
+
+/* 13. À PROPOS, 404 ------------------------------------------------------------------------------- */
+.article-simple .prose { font-size: 1.25rem; }
+.projets { display: grid; gap: 1rem; margin-top: 2rem; }
+.projet { position: relative; padding: 1.75rem 2rem; border-radius: 1.75rem; background: var(--fond-doux); }
+.prose .projet h3 { margin: 0 0 .4rem; }
+.projet .infos { margin-top: .8rem; }
+.projet p { font-size: 1.125rem; line-height: 1.5; }
+
+.perdu { display: flex; flex-direction: column; gap: 2rem; min-height: 100svh; padding-block: clamp(8.5rem, 13vw, 12rem) 2.5rem; container-type: inline-size; }
+.perdu .titre { max-width: 21em; }
+.perdu .trace { --haut: 46svh; margin-top: auto; color: var(--trait); }
+
+/* 14. FIN DE PAGE -----------------------------------------------------------------------------------
+   Collée en bas de l'écran, SOUS la feuille : la feuille se soulève et la découvre. */
+.feuille { position: relative; z-index: 1; background: var(--fond); border-radius: 0 0 var(--arrondi) var(--arrondi); }
+.fin { position: relative; margin-top: calc(-1 * var(--arrondi)); background: var(--verre-fin); color: #FFF; }
+.fin-int { display: flex; flex-direction: column; min-height: 100svh; padding-block: calc(var(--arrondi) + 6rem) 1.5rem; }
+.fin-titre {
+  max-width: 7em;
+  font-weight: 600;
+  font-size: clamp(3rem, min(9.4vw, 19vh), 9.5rem);
+  line-height: .98;
+  letter-spacing: -.056em;
+  text-wrap: balance;
+}
+.fin-texte { max-width: 32rem; margin-top: clamp(1.25rem, 2.2vw, 2rem); color: #D5E0F5; font-weight: 500; font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.42; letter-spacing: -.02em; }
+.fin .actions { margin-top: clamp(1.75rem, 2.8vw, 2.5rem); }
+.fin :focus-visible { outline-color: #FFF; }
+.pied { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: auto; padding-top: 3rem; color: #D5E0F5; font-size: 1rem; }
+.pied li { align-content: center; }
+.pied a { display: inline-block; padding-block: .55rem; color: #FFF; font-weight: 500; text-underline-offset: .25em; }
+
+/* Seulement si la fin tient dans l'écran, sinon son haut serait inaccessible.
+   Au clavier (:has), elle reprend sa place normale : le navigateur défile
+   alors jusqu'au lien qui a le focus au lieu de le laisser sous la feuille. */
+@media (min-height: 44rem) {
+  .fin { position: sticky; bottom: 0; margin-top: 0; }
+  .fin:has(:focus-visible) { position: relative; }
 }
 
-/* 18. APPARITIONS -------------------------------------------------------------
-   Discrètes et courtes, jouées une seule fois à l'ouverture de la page. */
+/* 15. D'UNE PAGE À L'AUTRE ---------------------------------------------------------------------------
+   La couverture touchée grandit et devient le haut de l'article. Les noms
+   (vt-…) sont dans css/transitions.css, généré par Hugo. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Accueil : le titre arrive, puis le câble se déroule depuis la prise */
-  .hero .surtitre,
-  .hero h1,
-  .hero .etat,
-  .hero .intro {
-    animation: apparait .8s var(--ease) both;
-  }
-  .hero h1 { animation-delay: .06s; }
-  .hero .intro { animation-delay: .35s; }
+  @view-transition { navigation: auto; }
+}
+/* La barre reste au-dessus de la couverture qui grandit. Ses trois morceaux sont
+   nommés un par un, et pas .barre entière : un nom sur un parent empêcherait le
+   verre (backdrop-filter) de voir la page derrière lui. */
+.capsule::before { view-transition-name: vitre; }
+.marque { view-transition-name: marque; }
+.menu { view-transition-name: menu; }
+::view-transition-group(*) { animation-duration: .64s; animation-timing-function: var(--sortie); }
+::view-transition-group(vitre), ::view-transition-group(marque), ::view-transition-group(menu) { z-index: 10; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+/* Les deux images de la couverture n'ont pas les mêmes proportions : elles
+   remplissent le cadre sans se déformer */
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; object-position: 0 0; }
+::view-transition-old(root), ::view-transition-new(root) { height: auto; }
 
-  /* clip-path dévoile le câble dans l'ordre du tracé : d'abord la descente,
-     puis le virage vers la gauche */
-  .fil { animation: deroule 1.5s .3s cubic-bezier(.6, 0, .25, 1) both; }
-  .fil-bout { animation: pose .5s 1.7s cubic-bezier(.34, 1.56, .64, 1) both; }
-  /* Le halo du bout « respire » doucement, comme le voyant de la prise */
-  .fil-bout::after { animation: halo 2.2s ease-in-out infinite; }
-  .prise { animation: voyant 2.6s ease-in-out infinite; }
-  .hero-coupe .fil-bout::after,
-  .hero-coupe .prise { animation: none; }
-
-  /* Autres pages : le câble sous le titre se déroule de droite à gauche */
-  .tete::after {
-    transform-origin: 100% 50%;
-    animation: tire .9s .1s cubic-bezier(.6, 0, .25, 1) both;
-  }
-  .tete::before { animation: pose .5s .9s cubic-bezier(.34, 1.56, .64, 1) both; }
-}
-
-/* La couleur du voyant est déclarée pour pouvoir être animée */
-@property --voyant {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #128A49;
-}
-@keyframes voyant {
-  0%, 100% { --voyant: var(--led); }
-  50% { --voyant: var(--led-vif); }
-}
-@keyframes halo {
-  0%, 100% { transform: scale(.7); opacity: .26; }
-  50% { transform: scale(1.15); opacity: .1; }
-}
-@keyframes apparait {
-  from { opacity: 0; transform: translateY(14px); }
-}
-@keyframes deroule {
-  0% { clip-path: inset(-24px -24px 100% calc(100% - 40px)); }
-  45% { clip-path: inset(-24px -24px -24px calc(100% - 40px)); }
-  100% { clip-path: inset(-24px -24px -24px -24px); }
-}
-@keyframes tire {
-  from { transform: scaleX(0); }
-}
-@keyframes pose {
-  from { transform: scale(0); }
-}
-
-/* 19. PRÉFÉRENCES D'ACCESSIBILITÉ ----------------------------------------------- */
-/* Animations réduites (réglage du système) : plus aucun mouvement */
+/* 16. ACCESSIBILITÉ ------------------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: .001ms !important;
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-  }
-  .lien-fleche:hover span,
-  .carte:hover::after { transform: none; }
+  *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  .btn:hover::before, .ligne:hover .trace { transform: none; scale: none; }
 }
-/* Transparence réduite : l'en-tête devient une surface pleine, sans flou */
 @media (prefers-reduced-transparency: reduce) {
-  .entete {
-    background: var(--paper);
-    -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-  }
+  .capsule::before, .btn-verre::before { background: var(--fond); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* Contraste renforcé : les filets discrets passent à l'encre */
 @media (prefers-contrast: more) {
-  :root {
-    --line: var(--ink);
-    --line-soft: var(--ink-3);
-    --ink-3: var(--ink-2);
-  }
+  :root { --doux: var(--encre); --gris: var(--encre); --trait: var(--encre); }
 }
 /* Contraste élevé de Windows : le système impose ses couleurs, on garde
-   juste des bordures visibles et on retire les décors. */
+   juste des bords visibles. */
 @media (forced-colors: active) {
-  body { background-image: none; }
-  .tableau, .tags a, .sommaire, .bloc-404, .prose .liste-sites .carte { border: 1px solid CanvasText; }
-  .encadre { border: 1px solid CanvasText; border-left-width: 5px; }
-  .fil { border-color: CanvasText; }
-  .fil-bout, .fil-bout::after, .tete::before, .tete::after, .carte::before,
-  .entete nav a::after, .fil-lecture { background: CanvasText; }
-  .carte::after { border-color: CanvasText; background: Canvas; }
+  .capsule::before, .btn::before, .couverture, .encadre, .tags a, .projet, .prose pre { border: 1px solid CanvasText; }
+  .lecture { background: CanvasText; }
+  .encrier, .fin { background: Canvas; }
 }
 
-/* 20. IMPRESSION --------------------------------------------------------------- */
+/* 17. IMPRESSION ------------------------------------------------------------------------------------------ */
 @media print {
-  body { background: #fff; color: #000; font-size: 11pt; }
-  .entete, .evitement, .pied, .pagination, .fil-lecture, .fil, .etat, .sommaire { display: none; }
-  .page { width: auto; padding: 0; }
-  .hero-haut { display: block; padding-right: 0; }
-  .tete::before, .tete::after, .carte::before, .carte::after { display: none; }
-  .tete { padding-bottom: 0; border-bottom: 1.5pt solid #000; }
-  .carte { padding-left: 0; }
-  .article { display: block; }
+  body { background: #FFF; color: #000; font-size: 11pt; }
+  .barre, .evitement, .lecture, .fin, .sommaire, .ensuite, .trace, .prose .tags, .pagination { display: none; }
+  .ouverture, .carte { min-height: 0; margin: 0; padding: 0; background: none; }
+  .couverture { overflow: visible; }
+  .ligne .couverture { display: none; }
+  .pile li { position: static; }
+  .large, .corps { padding: 0; }
+  .corps { padding-top: 1.5rem; }
   .prose { max-width: none; }
-  .prose a { color: #000; text-decoration-color: #000; }
+  .prose a { color: #000 !important; }
   /* Sur papier, on ne peut pas cliquer : on écrit l'adresse après le lien */
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: #555; }
-  .prose pre { white-space: pre-wrap; border-color: #ccc; }
+  .prose pre { white-space: pre-wrap; border: 1px solid #CCC; }
   .prose pre, .prose blockquote, .tableau, .prose img, .encadre { break-inside: avoid; }
-  /* À l'impression, le code est imprimé sans fond : on garde un cadre */
-  .chroma, .prose .bg { background: none; }
-  .encadre, .tableau, .bloc-404, .prose .liste-sites .carte { background: none; border-color: #999; }
+  .encadre { border: 1px solid #999; background: none; }
   .prose :is(h2, h3, h4) { break-after: avoid; }
 }

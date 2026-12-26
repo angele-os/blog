@@ -1,11 +1,9 @@
-Ce fichier vaut pour les trois polices de ce dossier, chacune sous licence
-SIL Open Font License 1.1 et utilisée telle quelle, sans modification :
+Ce fichier vaut pour les deux polices de ce dossier, chacune sous licence
+SIL Open Font License 1.1 :
 
-Instrument Sans (instrument-sans-*.woff2)
-Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
-
-Newsreader (newsreader-*.woff2)
-Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+Inter (inter-latin-opsz-wght-normal.woff2)
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Sous-ensemble : seuls les caractères latins utiles et les graisses 400 à 700 sont gardés.
 
 IBM Plex Mono (ibm-plex-mono-*.woff2)
 Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"

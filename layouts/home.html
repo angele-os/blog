@@ -1,56 +1,62 @@
 {{/*
-  Page d'accueil : la présentation (content/_index.md), puis les
-  derniers articles, journal et write-ups mélangés.
+  Page d'accueil, en quatre temps :
+  1. « Journal », avec une goutte d'encre dans le « o » ;
+  2. au défilement, on entre dans la goutte et une phrase s'éclaire ;
+  3. les derniers articles, empilés comme des feuilles ;
+  4. qui écrit (content/_index.md).
+  Tout le mouvement est en CSS (main.css, parties 5 à 7). Si le navigateur ne
+  sait pas le faire, les mêmes éléments sont simplement l'un sous l'autre.
 */}}
 {{ define "main" }}
 {{/* site.RegularPages : tous les articles du site (pas les pages de liste),
-     déjà triés du plus récent au plus ancien. On garde ceux des deux
-     sections ; plus bas, on n'affiche que les 5 premiers. */}}
+     déjà triés du plus récent au plus ancien. */}}
 {{ $articles := where site.RegularPages "Section" "in" (slice "journal" "writeups") }}
 
-{{/* Le haut de page : le titre à gauche, la prise réseau à droite. Le câble
-     orange descend de la prise et souligne le titre (main.css, partie 7). */}}
-<div class="hero">
-  <div class="hero-haut">
-    {{/* L'adresse du blog, lue dans baseURL (hugo.toml). */}}
-    <p class="surtitre">{{ (urls.Parse site.BaseURL).Host }}</p>
-    <h1>{{ site.Title }}</h1>
-
-    {{/* À côté de la prise : le nombre d'articles en ligne et la date du
-         dernier, calculés par Hugo à chaque construction. */}}
-    <div class="etat">
-      {{ partial "prise.html" . }}
-      <div class="etat-texte">
-        {{ $nombre := len $articles }}
-        <p class="etat-titre">{{ $nombre }} article{{ if gt $nombre 1 }}s{{ end }} en ligne</p>
-        {{ with index $articles 0 }}
-        <p class="etat-detail">dernier le <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
-        {{ end }}
+<div class="entree">
+  <div class="scene">
+    <div class="scene-nom">
+      <h1 class="sr-seul">Journal, le blog d’{{ site.Params.auteur }}</h1>
+      {{ partial "nom.html" . }}
+      <div class="scene-bas">
+        <p class="metier">{{ partial "typo.html" .Params.metier }}</p>
+        <div class="actions">
+          {{ with index $articles 0 }}<a class="btn btn-plein" href="{{ .RelPermalink }}"><span>Lire le dernier article</span></a>{{ end }}
+          {{ with site.GetPage "/journal" }}<a class="btn btn-verre" href="{{ .RelPermalink }}"><span>Tout le journal</span></a>{{ end }}
+        </div>
       </div>
     </div>
-
-    {{/* Le câble : purement décoratif. */}}
-    <div class="fil" aria-hidden="true"><span class="fil-bout"></span></div>
-  </div>
-
-  <div class="intro">
-    {{ .Content }}
-    {{ with site.GetPage "/a-propos" }}
-    {{/* Flèches décoratives : aria-hidden évite qu'un lecteur d'écran lise
-         « flèche droite » à la fin du lien. */}}
-    <p><a class="lien-fleche" href="{{ .RelPermalink }}">En savoir plus sur moi <span aria-hidden="true">→</span></a></p>
-    {{ end }}
+    <div class="encrier"><p class="phrase large"><span>{{ partial "typo.html" .Params.phrase }}</span></p></div>
   </div>
 </div>
 
-<section class="bloc-section" aria-labelledby="derniers-articles">
-  <h2 id="derniers-articles">Derniers articles</h2>
-  {{ partial "liste-articles.html" (dict "pages" (first 5 $articles) "afficherType" true "niveau" 3) }}
+<div class="suite">
+  <section class="large" aria-labelledby="derniers-articles">
+    <h2 class="titre" id="derniers-articles">Les derniers articles. <span class="gris">Erreurs comprises.</span></h2>
+    <ul class="pile">
+      {{ range first 5 $articles }}
+      <li>
+        <article class="{{ partial "ton.html" . }} carte">
+          <div class="carte-texte">
+            <h3><a href="{{ .RelPermalink }}">{{ partial "typo.html" .Title }}</a></h3>
+            {{ partial "infos.html" (dict "page" . "afficherType" true) }}
+          </div>
+          {{ partial "trace.html" . }}
+        </article>
+      </li>
+      {{ end }}
+    </ul>
+    <div class="actions actions-centre">
+      {{ with site.GetPage "/journal" }}<a class="btn btn-plein" href="{{ .RelPermalink }}"><span>Tout le journal</span></a>{{ end }}
+      {{ with site.GetPage "/writeups" }}<a class="btn btn-doux" href="{{ .RelPermalink }}"><span>Les write-ups</span></a>{{ end }}
+    </div>
+  </section>
 
-  {{/* Liens vers les listes complètes de chaque section. */}}
-  <ul class="liens-sections">
-    {{ with site.GetPage "/journal" }}<li><a class="lien-fleche" href="{{ .RelPermalink }}">Tout le journal <span aria-hidden="true">→</span></a></li>{{ end }}
-    {{ with site.GetPage "/writeups" }}<li><a class="lien-fleche" href="{{ .RelPermalink }}">Tous les write-ups <span aria-hidden="true">→</span></a></li>{{ end }}
-  </ul>
-</section>
+  <section class="qui large" aria-labelledby="qui">
+    <h2 class="titre" id="qui">Qui écrit. <span class="gris">Et pourquoi.</span></h2>
+    <div class="qui-texte">
+      {{ replace .Content " :" "&nbsp;:" | safeHTML }}
+      {{ with site.GetPage "/a-propos" }}<div class="actions"><a class="btn btn-doux" href="{{ .RelPermalink }}"><span>En savoir plus sur moi</span></a></div>{{ end }}
+    </div>
+  </section>
+</div>
 {{ end }}

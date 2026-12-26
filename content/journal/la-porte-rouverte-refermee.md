@@ -4,6 +4,8 @@ slug: "la-porte-rouverte-refermee"
 date: 2026-11-21T14:00:00+01:00
 summary: "Le 13 novembre, j'avais publié une faiblesse de ma propre liste d'accès. Voici sa correction : une adresse fixe pour la supervision, une liste réduite au strict nécessaire, et un test qui passe de 200 à 403. Avec ce qui reste ouvert, écrit noir sur blanc."
 tags: ["homelab", "reverse-proxy", "docker", "sécurité", "uptime-kuma"]
+trace: "403"
+ton: "menthe"
 ---
 
 Dans [Trois sondes rouges](/journal/trois-sondes-rouges/), j'avais réparé

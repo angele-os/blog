@@ -1,0 +1,13 @@
+{{- /*
+  La « trace » d'un article : ce que la machine a vraiment répondu, ou la
+  commande au centre du récit (403, ECONNREFUSED, crontab -l…). Écrite en
+  très grand sur la couverture. Elle vient du front matter (trace: "403").
+  Décorative (le titre et le résumé disent tout) : cachée aux lecteurs d'écran.
+  La police a une largeur fixe : la classe t-N (N = nombre de caractères)
+  suffit à main.css pour calculer la taille qui remplit la couverture.
+*/ -}}
+{{- with .Params.trace -}}
+{{- $n := strings.RuneCount . -}}
+{{- if gt $n 14 }}{{ errorf "%s : la trace « %s » est trop longue (14 caractères au maximum)." $.File.Path . }}{{ end -}}
+<span class="trace t-{{ $n }}" aria-hidden="true">{{ . }}</span>
+{{- end -}}

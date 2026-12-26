@@ -10,13 +10,13 @@
   {{/* Les articles sont du plus récent au plus ancien : la page
        précédente contient donc les articles plus récents. */}}
   {{ if $p.HasPrev }}
-  <a href="{{ $p.Prev.URL }}" rel="prev"><span aria-hidden="true">←</span> Plus récents</a>
+  <a class="btn btn-doux" href="{{ $p.Prev.URL }}" rel="prev"><span>Plus récents</span></a>
   {{ end }}
 
   <p class="pagination-position">Page {{ $p.PageNumber }} sur {{ $p.TotalPages }}</p>
 
   {{ if $p.HasNext }}
-  <a href="{{ $p.Next.URL }}" rel="next">Plus anciens <span aria-hidden="true">→</span></a>
+  <a class="btn btn-doux" href="{{ $p.Next.URL }}" rel="next"><span>Plus anciens</span></a>
   {{ end }}
 </nav>
 {{ end }}

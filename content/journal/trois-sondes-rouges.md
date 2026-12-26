@@ -4,6 +4,8 @@ slug: "trois-sondes-rouges"
 date: 2026-11-13T09:00:00+01:00
 summary: "Ma supervision affichait le coffre et le bastion hors ligne depuis deux jours, alors que tout fonctionnait. C'était la supervision elle-même qui était en panne. Diagnostic, correction… et la porte que cette correction a rouverte."
 tags: ["homelab", "supervision", "uptime-kuma", "tailscale", "docker", "diagnostic"]
+trace: "ECONNREFUSED"
+ton: "rose"
 ---
 
 Le 5 novembre au soir, j'ouvre Uptime Kuma, mon outil de supervision, pour

@@ -4,6 +4,8 @@ slug: "zero-port-ouvert"
 date: 2026-10-18T10:00:00+02:00
 summary: "Comment j'ai fermé toutes les redirections de ma box sans rien perdre : mon portfolio reste public grâce à un tunnel sortant, et tout le reste passe par un réseau privé."
 tags: ["homelab", "réseau", "cloudflare", "tailscale", "sécurité"]
+trace: "0"
+ton: "brume"
 ---
 
 Pendant des semaines, mon serveur maison était joignable depuis Internet

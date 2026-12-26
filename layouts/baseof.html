@@ -1,7 +1,7 @@
 {{/*
   Squelette commun à toutes les pages du site.
   Les autres gabarits (home, section, page…) ne remplissent que le bloc
-  « main » : en-tête, pied de page et <head> sont écrits une seule fois ici.
+  « main » : barre, fin de page et <head> sont écrits une seule fois ici.
 */}}
 <!doctype html>
 <html lang="fr">
@@ -15,15 +15,14 @@
 
   {{ partial "header.html" . }}
 
-  {{/* Fil de lecture (articles seulement) : un câble orange en haut de
-       l'écran, qui s'allonge à mesure qu'on avance dans l'article. Fait en
-       CSS seul (main.css, partie 17) ; décoratif, donc caché aux lecteurs d'écran. */}}
-  {{ if and .IsPage .Section }}<div class="fil-lecture" aria-hidden="true"></div>{{ end }}
+  {{/* Avancement de la lecture (articles seulement) : un trait d'encre en haut
+       de l'écran. Fait en CSS seul (main.css, partie 11) ; décoratif, donc
+       caché aux lecteurs d'écran. */}}
+  {{ if and .IsPage .Section }}<div class="lecture" aria-hidden="true"></div>{{ end }}
 
-  {{/* .page : zone centrée de largeur limitée (voir main.css, partie 6).
-       .page-large marque les pages de liste (accueil, sections, tags, 404) :
-       sur grand écran, leurs entrées s'y étalent sur deux colonnes. */}}
-  <main id="contenu" class="page{{ if not .IsPage }} page-large{{ end }}">
+  {{/* .feuille : la feuille qui porte la page. En bas, elle se soulève et
+       découvre la fin de page restée dessous (main.css, partie 14). */}}
+  <main id="contenu" class="feuille">
     {{ block "main" . }}{{ end }}
   </main>
 

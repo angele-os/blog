@@ -4,6 +4,8 @@ slug: "la-sauvegarde-qui-sest-evaporee"
 date: 2026-10-18T11:00:00+02:00
 summary: "Une nuit, ma sauvegarde ne s'est pas lancée, et aucune alerte ne m'a prévenu. La cause : un simple redémarrage, et un dossier qui s'efface tout seul."
 tags: ["homelab", "sauvegarde", "systemd", "zimaos", "supervision"]
+trace: "crontab -l"
+ton: "sable"
 ---
 
 Le 9 octobre, en cherchant où ajouter une nouvelle tâche planifiée sur mon

@@ -1,0 +1,3 @@
+/* Modèle lu par Hugo (voir layouts/_partials/head.html) : une règle par article. */
+{{ range where site.RegularPages "Section" "ne" "" }}.vt-{{ .File.UniqueID }} { view-transition-name: a{{ .File.UniqueID }}; }
+{{ end }}

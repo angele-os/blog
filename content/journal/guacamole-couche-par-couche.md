@@ -4,6 +4,8 @@ slug: "guacamole-couche-par-couche"
 date: 2026-10-19T11:00:00+02:00
 summary: "En installant Guacamole, un bastion d'accès web, je suis tombé sur quatre pannes successives. Aucune n'a été résolue en devinant : à chaque fois, la réponse était dans un journal, souvent celui de l'autre côté."
 tags: ["homelab", "guacamole", "ssh", "vnc", "diagnostic"]
+trace: "guacd"
+ton: "lilas"
 ---
 
 Je voulais pouvoir administrer mon serveur et prendre la main sur mon PC

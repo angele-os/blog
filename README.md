@@ -7,12 +7,18 @@ Site statique construit avec [Hugo](https://gohugo.io/) (édition extended),
 avec un thème écrit à la main : aucun JavaScript, aucune ressource externe,
 une politique de sécurité du contenu (CSP) stricte.
 
-L'interface reprend l'identité « le fil » de mon
-[portfolio](https://ange-bonkoski.fr/), partagée avec net-toolkit et le
-simulateur BUT : papier gris, encre, titres en Newsreader et un câble orange
-comme seul accent. Ici, le câble relie les articles d'une liste et s'allonge
-en haut de l'écran pendant la lecture d'un article. Modes clair et sombre
-automatiques.
+L'interface reprend le langage GLASSDROP de mon
+[portfolio](https://ange-bonkoski.fr/), partagé avec
+[net-toolkit](https://reseau.ange-bonkoski.fr/) : une page blanche, une seule
+police, beaucoup de vide. Ici la matière est l'encre. Sur l'accueil, on entre
+dans la goutte du « o » de « Journal » ; chaque article porte en couverture une
+vraie trace de la machine (`403`, `ECONNREFUSED`, `crontab -l`), et cette
+couverture s'agrandit pour devenir le haut de l'article.
+
+Tout ce mouvement est fait en CSS seul (animations liées au défilement,
+transitions entre pages). Un navigateur qui ne connaît pas ces fonctions, ou un
+visiteur qui a demandé moins d'animations, voit la même page, immobile. Modes
+clair et sombre automatiques.
 
 ## Lancer le site en local
 
@@ -61,7 +67,7 @@ Pour signaler un problème, voir [SECURITY.md](SECURITY.md).
 
 - **Articles** (textes et images de `content/`) : [CC BY 4.0](LICENSE-CONTENU)
 - **Code** : [MIT](LICENSE)
-- **Polices** Newsreader, Instrument Sans et IBM Plex Mono : [SIL OFL 1.1](static/fonts/OFL.txt)
-- **Logo, favicon et image de partage** : tous droits réservés
+- **Polices** Inter et IBM Plex Mono : [SIL OFL 1.1](static/fonts/OFL.txt)
+- **Goutte d'encre, favicon et image de partage** : tous droits réservés
 
 Le détail est en tête du fichier [LICENSE-CONTENU](LICENSE-CONTENU).
