@@ -1,0 +1,11 @@
+{{- /*
+  Typographie française d'un texte court (titre, résumé) :
+  - espace insécable devant : ; ! ? » et après «, pour que ces signes ne
+    se retrouvent jamais seuls en début de ligne ;
+  - apostrophe courbe, comme Hugo le fait déjà dans le texte des articles.
+  Appelé avec le texte : {{ partial "typo.html" .Title }}
+*/ -}}
+{{- $t := . | plainify | htmlUnescape -}}
+{{- $t = replaceRE ` ([:;!?»])` "\u00a0$1" $t -}}
+{{- $t = replace $t "« " "«\u00a0" -}}
+{{- return (replace $t "'" "’") -}}

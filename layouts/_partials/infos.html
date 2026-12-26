@@ -1,0 +1,15 @@
+{{/*
+  La ligne d'informations d'un article dans une liste.
+  Appelé avec (dict "page" . "afficherType" true) : « Journal » ou « Write-up »
+  est écrit devant quand la liste mélange les deux sections.
+*/}}
+<p class="infos">
+  {{ with .page }}
+  {{/* « singulier » est défini dans le _index.md de chaque section. */}}
+  {{ if $.afficherType }}{{ with .CurrentSection }}<span>{{ .Params.singulier | default .Title }}</span>{{ end }}{{ end }}
+  {{/* <time> donne aussi la date dans un format lisible par les machines. */}}
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+  <span>{{ .ReadingTime }} min de lecture</span>
+  {{ with .Params.difficulte }}<span>Niveau {{ . }}</span>{{ end }}
+  {{ end }}
+</p>

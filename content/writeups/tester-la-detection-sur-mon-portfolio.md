@@ -6,6 +6,8 @@ summary: "Lab sur mon homelab : je joue le robot qui cherche des fichiers sensib
 tags: ["crowdsec", "détection", "web", "blue-team", "homelab"]
 plateforme: "Homelab (mon serveur)"
 difficulte: "facile"
+trace: ".env"
+ton: "bleu"
 ---
 
 Ce write-up n'est pas tiré d'une plateforme comme TryHackMe : le lab, c'est

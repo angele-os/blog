@@ -72,8 +72,8 @@ content/
   a-propos.md
 layouts/               gabarits du thème maison
 assets/css/            CSS (traité par Hugo, empreinte dans le nom)
-static/fonts/          Newsreader, Instrument Sans, IBM Plex Mono (woff2, hébergées localement)
-static/img/            favicon, image de partage, grain de papier
+static/fonts/          Inter (variable), IBM Plex Mono (woff2, hébergées localement)
+static/img/            favicon, image de partage, goutte d'encre
 scripts/               garde-fous (anti-fuite, EXIF)
 .github/workflows/     construction, vérifications, déploiement
 ```
@@ -85,6 +85,9 @@ title: "Titre de l'article"
 date: 2026-10-18
 summary: "Une ou deux phrases pour la liste et l'aperçu de partage."
 tags: ["docker", "tailscale"]
+# couverture (facultatif) :
+trace: "403"           # ce que la machine a vraiment répondu, 14 caractères au maximum
+ton: "menthe"          # bleu (par défaut) | brume | menthe | sable | rose | lilas
 # writeups uniquement :
 plateforme: "TryHackMe"
 difficulte: "facile"   # facile | moyen | difficile
@@ -92,20 +95,22 @@ difficulte: "facile"   # facile | moyen | difficile
 
 ## Identité visuelle
 
-Reprendre l'identité « le fil » du portfolio d'Ange (ange-bonkoski.fr),
-partagée avec net-toolkit et le simulateur BUT :
+Langage GLASSDROP, partagé avec le portfolio (ange-bonkoski.fr, verre graphite)
+et net-toolkit (verre vert). Même atelier, objet différent : ici, **l'encre**.
 
-- papier gris chaud `#ECEDE8`, feuilles `#FAFAF7`, encre `#15181B` ;
-- un seul accent : le câble orange `#EE4F1A` (décor uniquement ; pour du
-  TEXTE orange, utiliser `--wire-texte`, plus foncé, qui respecte le
-  contraste AA) ;
-- titres en Newsreader, texte en Instrument Sans, code et petites
-  informations (dates, tags) en IBM Plex Mono ;
-- le câble est le fil conducteur : il part de la prise réseau sur
-  l'accueil, souligne les titres, relie les articles d'une liste, et
-  s'allonge en haut de l'écran pendant la lecture d'un article.
+- fond blanc `#FFFFFF`, texte `#1D1D1F`, secondaire `#6E6E73` ; en sombre,
+  fond `#0B0B0D`, texte `#F5F5F7`. Modes automatiques : toutes les couleurs
+  sont des variables en tête de `assets/css/main.css` ;
+- seules couleurs : l'encre bleu nuit (goutte, phrase, fin de page) et les
+  papiers très pâles des couvertures ;
+- Inter partout (600 pour les titres, jamais 700) ; IBM Plex Mono pour le code
+  et les traces ;
+- une couverture = une **vraie** trace tirée de l'article (`trace`) et un papier
+  (`ton`). Ne jamais inventer une trace que l'article ne contient pas ;
+- le verre est réservé à ce qui se touche (barre, boutons) ;
+- à éviter : petites capitales au-dessus des titres, points médians entre les
+  informations, flèches dans les textes, apparitions en fondu à chaque section.
 
-Pas d'effet « verre », pas d'ombres décoratives. Pour un blog, la
-lisibilité du texte long passe avant les effets. Mode clair et sombre
-automatiques : toutes les couleurs sont des variables en tête de
-`assets/css/main.css`, le mode sombre ne fait que changer leurs valeurs.
+Mouvement en CSS seul, toujours sous `@supports` et `prefers-reduced-motion` :
+sans lui, la page doit rester complète. Dans le texte d'un article, aucun effet :
+la lecture passe avant tout.

@@ -6,7 +6,7 @@
      est trop large pour l'écran. tabindex="0" permet de le faire défiler
      au clavier ; role et aria-label l'annoncent aux lecteurs d'écran.
 */}}
-<div class="tableau" role="region" aria-label="Tableau" tabindex="0">
+<div class="tableau" role="region" aria-label="Tableau {{ add .Ordinal 1 }}" tabindex="0">
 <table>
   <thead>
     {{- range .THead }}

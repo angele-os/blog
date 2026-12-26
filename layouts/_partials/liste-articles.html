@@ -1,56 +1,34 @@
 {{/*
-  Liste d'articles, réutilisée par l'accueil, les sections et les tags.
+  Liste d'articles, une ligne par article : sa couverture, son titre, son
+  résumé. Réutilisée par les sections, les tags et la fin d'un article.
   On l'appelle avec un dict (un petit paquet de valeurs nommées) :
     {{ partial "liste-articles.html" (dict "pages" .Pages) }}
     {{ partial "liste-articles.html" (dict "pages" $articles "afficherType" true) }}
   - pages        : les articles à afficher ;
-  - afficherType : true pour écrire « Journal » ou « Write-up » sur chaque
-                   carte (utile quand la liste mélange les deux sections) ;
-  - niveau       : niveau du titre de chaque carte, 2 par défaut (<h2>).
+  - afficherType : true pour écrire « Journal » ou « Write-up » ;
+  - niveau       : niveau du titre de chaque ligne, 2 par défaut (<h2>).
                    Les titres doivent se suivre sans sauter de niveau, pour
-                   les lecteurs d'écran qui naviguent de titre en titre :
-                   sous le <h1> d'une page de liste -> <h2> ;
-                   sous le <h2> « Derniers articles » de l'accueil -> 3.
-  Les articles sont branchés l'un sous l'autre sur un même câble : chaque
-  entrée est entièrement cliquable (main.css, partie 9).
+                   les lecteurs d'écran qui naviguent de titre en titre.
 */}}
 {{ $afficherType := .afficherType }}
 {{ $niveau := .niveau | default 2 }}
 {{ with .pages }}
-<ul class="liste-articles">
+<ul class="lignes">
   {{ range . }}
-  <li class="carte">
-    <article>
-      {{/* Hugo n'accepte pas une variable dans un nom de balise (<h{{ … }}>) :
-           on écrit donc les deux cas. */}}
-      {{ if eq $niveau 3 }}
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      {{ else }}
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      {{ end }}
-
-      {{/* Une ligne d'informations ; main.css place un « · » entre chaque élément. */}}
-      <p class="carte-infos">
-        {{/* « singulier » est défini dans le _index.md de chaque section
-             (« Journal », « Write-up ») ; à défaut, on prend son titre. */}}
-        {{ if $afficherType }}
-          {{ with .CurrentSection }}<span class="carte-type">{{ .Params.singulier | default .Title }}</span>{{ end }}
+  <li>
+    <article class="ligne">
+      <div class="{{ partial "ton.html" . }}">{{ partial "trace.html" . }}</div>
+      <div class="ligne-texte">
+        {{/* Hugo n'accepte pas une variable dans un nom de balise (<h{{ … }}>) :
+             on écrit donc les deux cas. */}}
+        {{ if eq $niveau 3 }}
+        <h3><a href="{{ .RelPermalink }}">{{ partial "typo.html" .Title }}</a></h3>
+        {{ else }}
+        <h2><a href="{{ .RelPermalink }}">{{ partial "typo.html" .Title }}</a></h2>
         {{ end }}
-        {{/* <time> donne aussi la date dans un format lisible par les machines. */}}
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-        <span>{{ .ReadingTime }} min de lecture</span>
-      </p>
-
-      {{/* Write-ups : plateforme et difficulté, visibles dès la liste. */}}
-      {{ if or .Params.plateforme .Params.difficulte }}
-      <p class="carte-infos">
-        {{ with .Params.plateforme }}<span>{{ . }}</span>{{ end }}
-        {{/* « if » (et non « with ») : on garde l'article comme contexte « . ». */}}
-        {{ if .Params.difficulte }}<span>{{ partial "difficulte.html" . }}</span>{{ end }}
-      </p>
-      {{ end }}
-
-      {{ with .Summary }}<p class="resume">{{ . | plainify }}</p>{{ end }}
+        {{ with .Summary }}<p class="resume">{{ partial "typo.html" . }}</p>{{ end }}
+        {{ partial "infos.html" (dict "page" . "afficherType" $afficherType) }}
+      </div>
     </article>
   </li>
   {{ end }}

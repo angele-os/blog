@@ -1,25 +1,33 @@
 {{/*
-  Pied de page, identique sur toutes les pages (sauf le lien RSS, qui
-  s'adapte : sur /journal/, il propose le flux du journal seul).
-  main.css place un « · » entre chaque élément de la liste.
+  Fin de page, identique partout (sauf le lien RSS, qui s'adapte : sur
+  /journal/, il propose le flux du journal seul). Un écran d'encre, collé
+  sous la feuille blanche qui se soulève (main.css, partie 14).
 */}}
-<footer class="pied">
-  <ul class="pied-liens">
-    <li>© {{ now.Year }} {{ site.Params.auteur }}</li>
-    {{/* Liens vers d'autres sites : rel="noopener noreferrer" (voir
-         layouts/_markup/render-link.html pour l'explication). */}}
-    {{ with site.Params.portfolio }}<li><a href="{{ . }}" rel="noopener noreferrer">Portfolio</a></li>{{ end }}
-    {{/* Licence des textes et images des articles (LICENSE-CONTENU).
-         rel="license" indique aux moteurs de recherche que c'est la licence. */}}
-    {{ with site.Params.licence }}<li>Textes sous licence <a href="{{ .adresse }}" rel="license noopener noreferrer">{{ .nom }}</a></li>{{ end }}
-    {{ with site.GetPage "/tags" }}<li><a href="{{ .RelPermalink }}">Tags</a></li>{{ end }}
+<footer class="fin">
+  <div class="fin-int large">
+    <p class="fin-titre">À la prochaine panne.</p>
+    <p class="fin-texte">Le flux RSS prévient à chaque nouvel article. Sans compte, sans adresse e-mail.</p>
+    <div class="actions">
+      {{/* Une section (Journal, Write-ups) a son propre flux : on le propose
+           sur ses pages. Partout ailleurs : le flux de tout le blog. */}}
+      {{ $flux := site.Home.OutputFormats.Get "rss" }}
+      {{ $nom := "Suivre par RSS" }}
+      {{ if and .IsSection (.OutputFormats.Get "rss") }}
+        {{ $flux = .OutputFormats.Get "rss" }}
+        {{ $nom = printf "Suivre « %s » par RSS" .Title }}
+      {{ end }}
+      {{ with $flux }}<a class="btn btn-clair" href="{{ .RelPermalink }}"><span>{{ $nom }}</span></a>{{ end }}
+      {{/* Lien vers un autre site : voir layouts/_markup/render-link.html. */}}
+      {{ with site.Params.portfolio }}<a class="btn btn-verre" href="{{ . }}" rel="noopener noreferrer"><span>Voir mon portfolio</span></a>{{ end }}
+    </div>
 
-    {{/* Une section (Journal, Write-ups) a son propre flux : on le propose
-         sur ses pages. Partout ailleurs : le flux de tout le blog. */}}
-    {{ if and .IsSection (.OutputFormats.Get "rss") }}
-      <li><a href="{{ (.OutputFormats.Get "rss").RelPermalink }}">Flux RSS : {{ .Title }}</a></li>
-    {{ else }}
-      {{ with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">Flux RSS</a></li>{{ end }}
-    {{ end }}
-  </ul>
+    <ul class="pied">
+      <li>© {{ now.Year }} {{ site.Params.auteur }}</li>
+      {{/* Licence des textes et images des articles (LICENSE-CONTENU).
+           rel="license" indique aux moteurs de recherche que c'est la licence. */}}
+      {{ with site.Params.licence }}<li>Textes sous licence <a href="{{ .adresse }}" rel="license noopener noreferrer">{{ .nom }}</a></li>{{ end }}
+      {{ with site.GetPage "/tags" }}<li><a href="{{ .RelPermalink }}">Tous les tags</a></li>{{ end }}
+      {{ with site.Params.code }}<li><a href="{{ . }}" rel="noopener noreferrer">Code source</a></li>{{ end }}
+    </ul>
+  </div>
 </footer>

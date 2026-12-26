@@ -9,6 +9,8 @@ summary: "Write-up fictif qui sert à vérifier l'affichage de la plateforme et 
 tags: ["exemple"]
 plateforme: "TryHackMe"
 difficulte: "facile"   # facile | moyen | difficile
+trace: "exemple"
+ton: "brume"
 ---
 
 Ce write-up n'existe que pour tester l'affichage : plateforme, pastille de

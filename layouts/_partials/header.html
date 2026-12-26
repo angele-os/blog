@@ -1,25 +1,23 @@
 {{/*
-  En-tête : nom du site (lien vers l'accueil) et menu principal.
+  La barre : le nom (lien vers l'accueil) et le menu principal.
   Les entrées du menu viennent de [menus] dans hugo.toml.
-  Même barre que le portfolio : monogramme cerclé, puis le nom (main.css, partie 5).
+  En haut de page elle est nue ; dès qu'on défile, elle se resserre en
+  capsule de verre (main.css, partie 4).
 */}}
-<header class="entete">
-  <div class="entete-int">
-  <a class="entete-titre" href="{{ site.Home.RelPermalink }}">
-    {{/* Monogramme décoratif : aria-hidden pour que les lecteurs d'écran
-         ne lisent pas « A B » avant le nom. */}}
-    <span class="entete-mono" aria-hidden="true">AB</span>
-    {{ site.Title }}
-  </a>
-  <nav aria-label="Navigation principale">
-    <ul>
-      {{ range site.Menus.main }}
-      <li>
-        {{/* aria-current indique aux lecteurs d'écran la section où l'on se trouve. */}}
-        <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
-      </li>
-      {{ end }}
-    </ul>
-  </nav>
+<header class="barre">
+  <div class="capsule">
+    {{/* Sur un petit écran, seul « Ange » est affiché : le nom entier et le
+         menu ne tiendraient pas sur une ligne. aria-label donne toujours le nom entier. */}}
+    <a class="marque" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Params.auteur }}, accueil">{{ index (split site.Params.auteur " ") 0 }}<span class="marque-suite"> {{ delimit (after 1 (split site.Params.auteur " ")) " " }}</span></a>
+    <nav aria-label="Navigation principale">
+      <ul class="menu">
+        {{ range site.Menus.main }}
+        <li>
+          {{/* aria-current indique aux lecteurs d'écran la section où l'on se trouve. */}}
+          <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        </li>
+        {{ end }}
+      </ul>
+    </nav>
   </div>
 </header>

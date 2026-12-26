@@ -8,9 +8,9 @@ Ce dépôt contient plusieurs types de fichiers, sous des licences différentes 
   Articles : textes et images de content/      CC BY 4.0 (texte officiel ci-dessous)
   Code : layouts/, assets/, scripts/,           MIT (fichier LICENSE)
   hugo.toml, .github/
-  Police Instrument Sans (static/fonts/)       SIL Open Font License 1.1
-                                               (static/fonts/OFL.txt)
-  Logo « AB », favicon, image de partage       Tous droits réservés
+  Polices Inter et IBM Plex Mono               SIL Open Font License 1.1
+  (static/fonts/)                              (static/fonts/OFL.txt)
+  Goutte d'encre, favicon, image de partage     Tous droits réservés
   (static/img/)                                (identité visuelle d'Ange Bonkoski)
 
 CC BY 4.0 en quelques mots (résumé sans valeur juridique : seul le texte

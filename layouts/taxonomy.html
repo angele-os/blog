@@ -2,14 +2,15 @@
   Page /tags/ : la liste de tous les tags, avec le nombre d'articles.
 */}}
 {{ define "main" }}
-<header class="tete">
-  {{ $nombre := len .Data.Terms }}
-  <p class="surtitre">{{ $nombre }} tag{{ if gt $nombre 1 }}s{{ end }}</p>
-  <h1>Tags</h1>
-</header>
-<ul class="tags tags-tous">
-  {{ range .Data.Terms.ByCount }}
-  <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<span class="nombre">{{ .Count }}</span></a></li>
-  {{ end }}
-</ul>
+<div class="large">
+  <header class="tete">
+    <h1>Tags</h1>
+    <div class="intro"><p>Tous les sujets du blog, du plus fréquent au plus rare.</p></div>
+  </header>
+  <ul class="tags tags-tous">
+    {{ range .Data.Terms.ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="nombre">{{ .Count }}<span class="sr-seul"> article{{ if gt .Count 1 }}s{{ end }}</span></span></a></li>
+    {{ end }}
+  </ul>
+</div>
 {{ end }}

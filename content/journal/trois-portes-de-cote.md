@@ -4,6 +4,8 @@ slug: "trois-portes-de-cote"
 date: 2026-10-19T10:00:00+02:00
 summary: "Je voulais juste regarder mes vidéos depuis mon Mac. En configurant le partage SMB, j'ai découvert trois accès que je n'avais jamais documentés, dont un qui contournait tout mon durcissement SSH."
 tags: ["homelab", "smb", "zimaos", "sécurité", "moindre-privilège"]
+trace: "smb"
+ton: "sable"
 ---
 
 La veille, j'avais fini de durcir l'accès SSH à mon serveur : connexion par

@@ -23,6 +23,8 @@ enableRobotsTXT = true
   auteur = "Ange Bonkoski"
   # Lien « Portfolio » du pied de page.
   portfolio = "https://ange-bonkoski.fr/"
+  # Lien « Code source » du pied de page.
+  code = "https://github.com/angele-os/blog"
 
 # Licence des textes et images des articles (détails : LICENSE-CONTENU).
 # Affichée dans le pied de page et dans les flux RSS.
@@ -33,9 +35,9 @@ enableRobotsTXT = true
 # Image d'aperçu par défaut quand on partage un lien du blog (LinkedIn,
 # Discord…). Un article peut avoir la sienne : champ « image » du front matter.
 [params.partage]
-  image = "/img/og-image.png"
+  image = "/img/og-journal.png"
   # Texte alternatif : décrit l'image pour qui ne la voit pas.
-  alt = "Ange Bonkoski — Réseaux, systèmes et cybersécurité"
+  alt = "Le mot « Journal » avec une goutte d'encre bleue dans le « o »"
   largeur = 1200
   hauteur = 630
 

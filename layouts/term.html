@@ -1,19 +1,19 @@
 {{/*
   Page d'un tag (ex. /tags/hugo/) : tous les articles qui portent ce tag,
-  journal et write-ups mélangés (d'où l'étiquette de type sur les cartes).
+  journal et write-ups mélangés (d'où le type écrit sur chaque ligne).
 */}}
 {{ define "main" }}
 {{ $pagination := .Paginate .Pages }}
-<header class="tete">
-  {{ $nombre := len .Pages }}
-  <p class="surtitre">{{ $nombre }} article{{ if gt $nombre 1 }}s{{ end }}</p>
-  <h1>Tag : #{{ .Title }}</h1>
-</header>
-<div class="bloc-section">
+<div class="large">
+  <header class="tete">
+    {{ $nombre := len .Pages }}
+    <h1><span class="sr-seul">Tag : </span>{{ .Title }}</h1>
+    <div class="intro"><p>{{ $nombre }} article{{ if gt $nombre 1 }}s{{ end }} sur ce sujet.</p></div>
+  </header>
   {{ partial "liste-articles.html" (dict "pages" $pagination.Pages "afficherType" true) }}
   {{ partial "pagination.html" . }}
+  {{ with site.GetPage "/tags" }}
+  <div class="actions actions-centre"><a class="btn btn-doux" href="{{ .RelPermalink }}"><span>Tous les tags</span></a></div>
+  {{ end }}
 </div>
-{{ with site.GetPage "/tags" }}
-<p class="retour"><a class="lien-fleche" href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> Tous les tags</a></p>
-{{ end }}
 {{ end }}

@@ -4,6 +4,8 @@ slug: "le-reseau-n-y-etait-pour-rien"
 date: 2026-10-19T09:00:00+02:00
 summary: "Extension et application refusaient de se connecter à mon Vaultwarden, alors que le site web marchait. J'ai accusé Cloudflare pendant des heures. La vraie cause : un contrat de version rompu, et une image Docker figée sans que je le sache."
 tags: ["homelab", "vaultwarden", "docker", "diagnostic"]
+trace: "1.36.0"
+ton: "bleu"
 ---
 
 Le 20 septembre, mon gestionnaire de mots de passe auto-hébergé a

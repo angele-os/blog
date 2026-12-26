@@ -4,6 +4,8 @@ slug: "crowdsec-le-test-qui-ne-prouvait-rien"
 date: 2026-10-18T12:00:00+02:00
 summary: "J'ai installé CrowdSec pour détecter les attaques sur mon serveur. Tout fonctionnait, sauf les alertes Discord, et la commande de test ne disait rien. Diagnostic couche par couche."
 tags: ["homelab", "crowdsec", "détection", "docker", "discord"]
+trace: "204"
+ton: "menthe"
 ---
 
 J'ai installé **CrowdSec** sur mon homelab pour une raison simple : je

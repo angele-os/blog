@@ -1,0 +1,11 @@
+{{- /*
+  Classes de la couverture d'un article : sa couleur (ton: "bleu" dans le
+  front matter) et son nom de transition (voir assets/css/transitions.css).
+  Sans « ton » : bleu. Une couleur inconnue arrête la construction.
+*/ -}}
+{{- $ton := .Params.ton | default "bleu" -}}
+{{- if not (in (slice "bleu" "brume" "menthe" "sable" "rose" "lilas") $ton) -}}
+  {{- errorf "%s : ton « %s » inconnu (bleu, brume, menthe, sable, rose ou lilas)." .File.Path $ton -}}
+{{- end -}}
+couverture ton-{{ $ton }} vt-{{ .File.UniqueID }}
+{{- "" -}}
